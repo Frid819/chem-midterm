@@ -1,0 +1,1008 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Chemistry midterm study site (Units 1-3): measurement and density, gas pressure, and energy, with a 2-hour review, practice tests, flashcards and a mock midterm.">
+<title>Chemistry Midterm</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Gochi+Hand&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: sticky tab bar over a single 860px reading column; same marker-blue + red-pen system as the other study sites */
+:root{
+  --paper:#F4F6F9; --card:#FFFFFF; --ink:#141C2E; --muted:#596379; --line:#D8DEE8; --tint:#E8EDFB;
+  --marker:#1C3BD4; --redpen:#D3263A; --heat:#C25A0B; --good:#1C8048; --goodbg:#E3F4EA; --bad:#B4232F; --badbg:#FBE6E8; --warn:#9A6408; --warnbg:#FBF1DC;
+  --bar:#8C99B3;
+  --f-display:"Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --f-body:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+  --f-hand:"Gochi Hand", "Comic Sans MS", cursive;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0E131E; --card:#161D2B; --ink:#E5E9F1; --muted:#9BA5B9; --line:#2A3448; --tint:#1A2442;
+  --marker:#8AA1FF; --redpen:#FF7185; --heat:#FF9A4D; --good:#5FD093; --goodbg:#11291D; --bad:#FF7F8A; --badbg:#2E1418; --warn:#E8B55A; --warnbg:#2B2112;
+  --bar:#6C7894; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --paper:#0E131E; --card:#161D2B; --ink:#E5E9F1; --muted:#9BA5B9; --line:#2A3448; --tint:#1A2442;
+  --marker:#8AA1FF; --redpen:#FF7185; --heat:#FF9A4D; --good:#5FD093; --goodbg:#11291D; --bad:#FF7F8A; --badbg:#2E1418; --warn:#E8B55A; --warnbg:#2B2112;
+  --bar:#6C7894; color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;margin:0}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:24px 80px}
+h1,h2,h3{font-family:var(--f-display);line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,6vw,46px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:28px;font-weight:800;letter-spacing:-.01em}
+h3{font-size:20px;font-weight:600}
+p{margin:0}
+.mono,code{font-family:var(--f-mono);font-size:.9em}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.hand{font-family:var(--f-hand);color:var(--redpen);font-size:1.25em;line-height:1.2}
+.muted{color:var(--muted)}
+a{color:var(--marker)}
+:focus-visible{outline:3px solid var(--marker);outline-offset:2px;border-radius:4px}
+
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar-in{max-width:860px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.bar-in::-webkit-scrollbar{display:none}
+.tab{flex:none;border:0;background:none;color:var(--muted);font:700 15px var(--f-body);padding:14px 12px 12px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+.tab .n{font-family:var(--f-mono);font-weight:400;font-size:12px;margin-right:6px;opacity:.8}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--marker)}
+.tab:hover{color:var(--ink)}
+
+.stack{display:flex;flex-direction:column;gap:20px}
+.panel{display:flex;flex-direction:column;gap:28px} .panel[hidden]{display:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+.lede{font-size:19px;max-width:62ch}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.grid2>*{min-width:0}
+
+.btn{font:700 15px var(--f-body);border-radius:8px;padding:10px 16px;cursor:pointer;border:2px solid var(--marker);background:var(--marker);color:var(--card)}
+.btn.ghost{background:transparent;color:var(--marker)}
+
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border-left:3px solid var(--line);margin-left:10px}
+.steps li{position:relative;padding:0 0 22px 26px}
+.steps li::before{content:attr(data-n);position:absolute;left:-15px;top:0;width:27px;height:27px;border-radius:50%;background:var(--card);border:3px solid var(--marker);color:var(--marker);font:700 13px var(--f-mono);display:grid;place-items:center}
+.steps li.red::before{border-color:var(--redpen);color:var(--redpen)}
+.steps .time{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.steps h3{margin-bottom:4px}
+
+.topic a{flex:1;text-decoration:none;color:inherit;cursor:pointer} .topic a b{color:var(--marker)} .topic a:hover b{text-decoration:underline} .brow a{color:var(--marker);font-weight:700;text-decoration:none} .brow a:hover{text-decoration:underline} .topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.topic{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.topic input{margin-top:6px;width:18px;height:18px;accent-color:var(--marker);flex:none}
+.topic b{display:block}
+.topic span{font-size:15px;color:var(--muted)}
+
+.toc{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:700 14px var(--f-body);text-decoration:none;color:var(--marker);background:var(--tint);padding:6px 12px;border-radius:999px}
+.sec{display:flex;flex-direction:column;gap:14px;scroll-margin-top:70px;padding-top:12px;border-top:2px solid var(--line)}
+.sec>h2 .num{font-family:var(--f-mono);font-size:15px;color:var(--redpen);font-weight:600;display:block;margin-bottom:4px;letter-spacing:.04em}
+.sec ul,.sec ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+.must{background:var(--tint);border-radius:8px;padding:14px 16px}
+.must>b:first-child{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--marker);margin-bottom:6px}
+.trap{border:2px dashed var(--redpen);border-radius:8px;padding:12px 16px}
+.trap b:first-child{color:var(--redpen)}
+.eq{font-family:var(--f-mono);font-size:17px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;overflow-x:auto;white-space:nowrap}
+.eq .hi{color:var(--marker);font-weight:600}
+.eq.wrap-ok{white-space:normal}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--paper)}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.fig{display:flex;flex-wrap:wrap;gap:16px;justify-content:flex-start}
+.fig figure{margin:0;display:flex;flex-direction:column;gap:6px;align-items:center;min-width:0}
+.fig figcaption{font-size:14px;color:var(--muted);text-align:center;max-width:300px}
+svg{max-width:100%;height:auto}
+details.work{background:var(--card);border:1px solid var(--line);border-radius:8px}
+details.work summary{cursor:pointer;padding:12px 16px;font-weight:700}
+details.work>div{padding:0 16px 14px;display:flex;flex-direction:column;gap:8px}
+.ans{font-family:var(--f-mono);font-weight:600;color:var(--good)}
+
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.q .qh{display:flex;gap:10px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.q .qn{font-family:var(--f-mono);font-weight:600;color:var(--marker)}
+.q .tag{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.q .stem{font-weight:700}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opts.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer;min-width:0}
+.opt input{margin-top:5px;accent-color:var(--marker);flex:none}
+.opt:has(input:checked){border-color:var(--marker);background:var(--tint)}
+.opt.right{border-color:var(--good);background:var(--goodbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.numin{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.numin input{font:600 17px var(--f-mono);width:150px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.builder{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.builder label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--muted)}
+.builder select,.builder input{font:600 16px var(--f-mono);padding:7px 8px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+textarea{width:100%;min-height:90px;font:16px var(--f-body);padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);resize:vertical}
+.fb{border-radius:8px;padding:10px 14px;font-size:15px}
+.fb.ok{background:var(--goodbg);border-left:4px solid var(--good)}
+.fb.no{background:var(--badbg);border-left:4px solid var(--bad)}
+.fb.info{background:var(--tint);border-left:4px solid var(--marker)}
+.fb b{display:block}
+.points{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.points label{display:flex;gap:8px;align-items:flex-start;font-size:15px}
+.points input{margin-top:4px;accent-color:var(--good)}
+.part-h{display:flex;flex-direction:column;gap:6px;padding-top:8px}
+.score{display:flex;flex-wrap:wrap;gap:12px}
+.score .s{flex:1 1 150px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.score .s .v{font:800 34px var(--f-display);font-variant-numeric:tabular-nums}
+.score .s .l{font-size:13px;color:var(--muted)}
+.bars{display:flex;flex-direction:column;gap:8px}
+.brow{display:grid;grid-template-columns:minmax(120px,200px) 1fr 52px;gap:10px;align-items:center;font-size:14px}
+.brow .track{height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.brow .fill{height:100%;border-radius:5px}
+.brow .pct{font-family:var(--f-mono);text-align:right}
+.timer{font:600 15px var(--f-mono);color:var(--muted)}
+
+.fc-wrap{display:flex;flex-direction:column;gap:14px}
+.fc{min-height:240px;perspective:1200px;cursor:pointer;border:0;background:none;padding:0;text-align:inherit;color:inherit;font:inherit}
+.fc-in{position:relative;width:100%;min-height:240px;transition:transform .45s;transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.fc-face.back{transform:rotateY(180deg);border-color:var(--marker)}
+.fc-face .big{font:700 22px var(--f-display);text-wrap:balance}
+@media (prefers-reduced-motion: reduce){.fc-in{transition:none}}
+@media (max-width:520px){body{font-size:16px}.brow{grid-template-columns:1fr 52px}.brow .track{grid-column:1/-1;grid-row:2}}
+
+.tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border-left:3px solid var(--line);margin-left:6px}
+.tl li{position:relative;padding:0 0 14px 22px;display:flex;flex-direction:column;gap:2px}
+.tl li::before{content:"";position:absolute;left:-8px;top:7px;width:13px;height:13px;border-radius:50%;background:var(--card);border:3px solid var(--marker)}
+.tl b{font-family:var(--f-mono);font-size:14px;color:var(--redpen)}
+.defs{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px 16px;font-size:15px}
+.defs b{font-family:var(--f-mono);color:var(--marker);margin-right:6px}
+.matchgrid,.sortgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px}
+.mrow,.srow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;font-weight:700;min-width:0}
+.mrow select{font:600 16px var(--f-mono);padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.mrow.right,.srow.right{border-color:var(--good);background:var(--goodbg)}
+.mrow.wrong,.srow.wrong{border-color:var(--bad);background:var(--badbg)}
+.seg{display:flex;gap:4px;flex:none}
+.seg label{cursor:pointer}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:block;font:700 13px var(--f-body);padding:5px 9px;border-radius:6px;border:1px solid var(--line);color:var(--muted)}
+.seg input:checked+span{background:var(--marker);border-color:var(--marker);color:var(--card)}
+.seg input:focus-visible+span{outline:3px solid var(--marker);outline-offset:2px}
+.fc,.fc-in{min-height:260px}
+@media (max-width:620px){
+  .tw.cards{border:0;background:none;overflow:visible}
+  .tw.cards table,.tw.cards tbody,.tw.cards tr,.tw.cards td{display:block;width:auto}
+  .tw.cards thead{display:none}
+  .tw.cards tr{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 0;margin-bottom:10px}
+  .tw.cards td{border:0;padding:5px 14px}
+  .tw.cards td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+}
+.qpill{position:fixed;right:16px;bottom:16px;z-index:20;border:0;cursor:pointer;background:var(--marker);color:var(--card);font:700 14px var(--f-body);padding:10px 16px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25)}.qpill[hidden]{display:none}.steps li.now::before{background:var(--marker);color:var(--card)}.steps li.now h3{color:var(--marker)}.steps .go{margin-top:8px}.sheet{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}.sheet>.card{display:flex;flex-direction:column;gap:8px;padding:16px;min-width:0}.sheet h3 .num{font-family:var(--f-mono);font-size:13px;color:var(--redpen);margin-right:6px}.sheet ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:15.5px}.sheet .must,.sheet .trap{font-size:15px;padding:10px 12px}.sheet .more{font-size:14px;font-weight:700;text-decoration:none}.btn.sm{padding:6px 12px;font-size:14px}
+.unit-h{font:800 15px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--redpen);margin-top:8px}
+#fcUnits{gap:8px}
+</style>
+
+<nav class="bar" aria-label="Sections">
+  <div class="bar-in" role="tablist">
+    <button class="tab" role="tab" data-tab="quick"><span class="n">★</span>2-hour review</button>
+    <button class="tab" role="tab" data-tab="plan"><span class="n">0</span>Study plan</button>
+    <button class="tab" role="tab" data-tab="pre"><span class="n">1</span>Pre-test</button>
+    <button class="tab" role="tab" data-tab="guide"><span class="n">2</span>Study guide</button>
+    <button class="tab" role="tab" data-tab="cards"><span class="n">3</span>Flashcards</button>
+    <button class="tab" role="tab" data-tab="post"><span class="n">4</span>Post-test</button>
+    <button class="tab" role="tab" data-tab="exam"><span class="n">5</span>Mock midterm</button>
+  </div>
+</nav>
+
+<main class="wrap">
+<div id="qPill" class="qpill" role="status" hidden></div>
+
+<!-- ================= QUICK ================= -->
+<section class="panel" data-panel="quick" hidden>
+  <div class="stack">
+    <span class="eyebrow">Chemistry (CP) · Midterm · Units 1–3</span>
+    <h1>The chemistry midterm in 2 hours</h1>
+    <p class="lede">Three units, one plan. Start the timer and it tells you which step you're on, even when you switch tabs. Have a calculator and scratch paper ready.</p>
+    <div class="row"><button class="btn" id="qTimerBtn">Start 2-hour timer</button><span class="timer" id="qTimer">Not started</span></div>
+  </div>
+  <ol class="steps" id="qSteps">
+    <li data-n="1"><h3>Take the pre-test</h3><p class="time">0:00–0:12 · 12 min</p><p>15 questions, five per unit. Note which topics you miss.</p><button class="btn sm go" data-go="pre">Open the pre-test</button></li>
+    <li data-n="2"><h3>Read the study sheet below</h3><p class="time">0:12–0:52 · 40 min</p><p>About 13 minutes per unit. Work every example on paper, not just in your head.</p></li>
+    <li data-n="3"><h3>Flashcards</h3><p class="time">0:52–1:07 · 15 min</p><p>Constants, conversions, and definitions.</p><button class="btn sm go" data-go="cards">Open flashcards</button></li>
+    <li data-n="4" class="red"><h3>Mock midterm</h3><p class="time">1:07–1:52 · 45 min</p><p>Multiple choice, then the calculation problems from the review sheet, then the written answers.</p><button class="btn sm go" data-go="exam">Open the mock midterm</button></li>
+    <li data-n="5"><h3>Final review, then sleep</h3><p class="time">1:52–2:00 · 8 min</p><p>Reread the formula box at the bottom of this page.</p></li>
+  </ol>
+
+  <div class="stack"><h2>The study sheet</h2>
+  <h3 class="unit-h">Unit 1 · Physical properties of matter</h3>
+  <div class="sheet">
+    <div class="card"><h3><span class="num">1</span>Measurement and sig figs</h3><ul>
+      <li>Read a scale to <b>one estimated digit</b> past the smallest marking. All certain digits plus that one estimated digit are significant.</li>
+      <li><b>Significant</b>: all nonzero digits, zeros between them, and trailing zeros <i>after a decimal point</i>. <b>Not significant</b>: leading zeros (0.0605 has 3).</li>
+      <li><b>× and ÷</b>: keep the fewest sig figs. <b>+ and −</b>: keep the fewest decimal places.</li>
+      <li>Scientific notation: 0.000028 = 2.8 × 10⁻⁵; 7.98 × 10⁻⁵ = 0.0000798.</li></ul>
+      <div class="trap"><b>Trap:</b> 20.50 has <b>4</b> sig figs (the final 0 after the decimal counts). 0.100800 has <b>6</b>.</div>
+      <a class="more" href="#s-sig" data-jump="s-sig">Full section →</a></div>
+    <div class="card"><h3><span class="num">2</span>Conversions</h3><ul>
+      <li><b>nano 10⁻⁹ · micro (μ) 10⁻⁶ · milli 10⁻³ · centi 10⁻² · kilo 10³ · Mega 10⁶</b></li>
+      <li>Multiply by a factor with the unit you want on top so the old unit cancels. Go through the base unit (kg → g → μg).</li>
+      <li>55 g = 55,000 mg · 0.00048 km = 480 mm · 6.85 g = 6.85 × 10⁶ μg · 32.7 nm = 3.27 × 10⁻⁸ m</li></ul>
+      <a class="more" href="#s-conv" data-jump="s-conv">Full section →</a></div>
+    <div class="card"><h3><span class="num">3</span>Mass, volume, density</h3><ul>
+      <li><b>Mass</b> = amount of matter; <b>volume</b> = space it takes up. <b>Density = mass ÷ volume</b>, the <b>slope</b> of a mass-vs-volume graph.</li>
+      <li>Density is a characteristic property: it identifies a substance. Less dense than water (1.0 g/mL) floats.</li>
+      <li>Mass is <b>conserved</b>. Steel wool gains mass when heated because iron combines with oxygen from the air.</li>
+      <li><b>5% rule</b>: an intercept is negligible if it is under 5% of the largest measured value.</li></ul>
+      <div class="must"><b>Know cold (review sheet)</b>112.0 g Hg ÷ 13.6 g/mL = <b>8.24 mL</b>. 980 g ÷ 54 cm³ = <b>18 g/cm³</b>, which is not 19.3, so the cube is <b>not pure gold</b>.</div>
+      <a class="more" href="#s-dens" data-jump="s-dens">Full section →</a></div>
+  </div>
+
+  <h3 class="unit-h">Unit 2 · Pressure (particles in motion)</h3>
+  <div class="sheet">
+    <div class="card"><h3><span class="num">4</span>Temperature and Kelvin</h3><ul>
+      <li><b>Temperature</b> = how fast particles move (thermal energy). Heating: particles speed up and spread apart, so the alcohol in a thermometer expands and rises.</li>
+      <li><b>K = °C + 273</b>. 0 K = absolute zero = −273 °C. Celsius is based on water (0 °C freezes, 100 °C boils).</li>
+      <li>Always use <b>Kelvin</b> in gas problems: P and V are proportional to Kelvin temperature, not °C.</li></ul>
+      <a class="more" href="#s-ktemp" data-jump="s-ktemp">Full section →</a></div>
+    <div class="card"><h3><span class="num">5</span>Pressure, barometers, manometers</h3><ul>
+      <li><b>Gas pressure</b> = particle collisions with the walls. <b>Atmospheric pressure</b> = air particles hitting everything (the weight of the air above), lower in the mountains.</li>
+      <li><b>Barometer</b> measures the atmosphere (760 mm of mercury at sea level). Mercury is used because it is 13.6× denser than water.</li>
+      <li><b>Manometer</b>: mercury higher on the open side means <b>add</b> h; higher on the flask side means <b>subtract</b> h.</li>
+      <li><b>1 atm = 760 mmHg = 14.7 psi = 101.3 kPa</b>. STP = 273 K and 760 mmHg.</li></ul>
+      <a class="more" href="#s-press" data-jump="s-press">Full section →</a></div>
+    <div class="card"><h3><span class="num">6</span>P, V, T, n relationships</h3><ul>
+      <li><b>P ∝ 1/V</b> (n, T constant): smaller box, more frequent hits.</li>
+      <li><b>P ∝ T</b> (n, V constant): faster particles hit harder and more often.</li>
+      <li><b>V ∝ T</b> (P, n constant): a balloon expands when heated.</li>
+      <li><b>P ∝ n</b> (V, T constant): more particles, more collisions.</li></ul>
+      <a class="more" href="#s-laws" data-jump="s-laws">Full section →</a></div>
+    <div class="card"><h3><span class="num">7</span>Gas calculations (factor method)</h3><ul>
+      <li>Convert to Kelvin. Decide whether the unknown goes <b>up or down</b>, then multiply by a ratio greater or less than 1.</li>
+      <li>250 cm³ at 1 atm → 150 cm³: P = 1.00 × 250/150 = <b>1.67 atm (1,267 mmHg)</b>.</li>
+      <li>250 cm³ at 25 °C, 730 mmHg → STP: V = 250 × (730/760) × (273/298) = <b>220 cm³</b>.</li>
+      <li><b>Boyle's lab</b>: PV = k ≈ 1102 kPa·mL; P vs V curves down (inverse); P vs 1/V is a straight line; T and n held constant; add 0.8 mL.</li></ul>
+      <a class="more" href="#s-factor" data-jump="s-factor">Full section →</a></div>
+  </div>
+
+  <h3 class="unit-h">Unit 3 · Energy (states of matter)</h3>
+  <div class="sheet">
+    <div class="card"><h3><span class="num">8</span>Energy storage and transfer</h3><ul>
+      <li><b>E<sub>th</sub></b> (thermal) = particle motion, changes with temperature. <b>E<sub>ph</sub></b> (phase) = particle arrangement, changes during phase changes. <b>E<sub>ch</sub></b> = chemical bonds.</li>
+      <li>Energy moves by <b>heating (Q)</b>, working (W), or radiating (R), always from hot to cold. "Cold" never flows.</li>
+      <li>Bar graphs: E<sub>ph</sub> solid 1, liquid 2, gas 4. Q = final total − initial total.</li></ul>
+      <a class="more" href="#s-energy" data-jump="s-energy">Full section →</a></div>
+    <div class="card"><h3><span class="num">9</span>Heating and cooling curves</h3><ul>
+      <li><b>Sloped</b> section: one phase, temperature changing, E<sub>th</sub> changing, so use <b>Q = mcΔT</b>.</li>
+      <li><b>Flat</b> section: two phases, phase change, E<sub>ph</sub> changing, so use <b>Q = mH<sub>f</sub></b> (melt/freeze, 0 °C) or <b>Q = mH<sub>v</sub></b> (boil/condense, 100 °C).</li>
+      <li>The boiling plateau is longer because H<sub>v</sub> (2260) is about 7× H<sub>f</sub> (334).</li></ul>
+      <a class="more" href="#s-curves" data-jump="s-curves">Full section →</a></div>
+    <div class="card"><h3><span class="num">10</span>Energy calculations</h3><ul>
+      <li><b>Q = mcΔT</b>: c of ice 2.10, c of liquid water 4.184 J/g·°C.</li>
+      <li><b>Q = mH<sub>f</sub></b> (334 J/g) · <b>Q = mH<sub>v</sub></b> (2260 J/g).</li>
+      <li>Multi-step: one Q per section of the curve, then add them.</li></ul>
+      <div class="must"><b>Know cold (review sheet)</b>150 g ice −10 → 0 °C liquid: 150(2.10)(10) + 150(334) = 3,150 + 50,100 = <b>53,250 J</b>. 200 g water 40 → 100 °C, half boiled: 200(4.184)(60) + 100(2260) = 50,208 + 226,000 = <b>276,208 J</b>.</div>
+      <a class="more" href="#s-heat" data-jump="s-heat">Full section →</a></div>
+    <div class="card"><h3><span class="num">11</span>Icy-Hot lab</h3><ul>
+      <li>Flat near 0 °C: ice melting, energy into E<sub>ph</sub>, solid + liquid present.</li>
+      <li>Steady rise: liquid warming, energy into E<sub>th</sub>.</li>
+      <li>Flat near 100 °C: boiling, energy into E<sub>ph</sub>, liquid + gas. "Not quite 100" because of air pressure or calibration.</li></ul>
+      <a class="more" href="#s-icy" data-jump="s-icy">Full section →</a></div>
+  </div></div>
+
+  <div class="card stack" style="gap:10px;border-color:var(--redpen)"><h2>Formula box (night before / morning of)</h2>
+    <p><b>D = m/V</b> · <b>K = °C + 273</b> · <b>1 atm = 760 mmHg = 14.7 psi = 101.3 kPa</b> · STP = 273 K, 760 mmHg</p>
+    <p>P ∝ 1/V · P ∝ T · V ∝ T · P ∝ n (Kelvin only) · Boyle: P₁V₁ = P₂V₂</p>
+    <p><b>Q = mcΔT</b> · <b>Q = mH<sub>f</sub></b> (334 J/g) · <b>Q = mH<sub>v</sub></b> (2260 J/g) · c<sub>ice</sub> 2.10 · c<sub>water</sub> 4.184 J/g·°C</p>
+    <p>n 10⁻⁹ · μ 10⁻⁶ · m 10⁻³ · c 10⁻² · k 10³ · M 10⁶</p>
+    <p><b>Traps:</b> leading zeros never count · use Kelvin, never °C, in gas ratios · manometer: higher on the open side = add · sloped = mcΔT, flat = mH · energy flows hot → cold</p>
+    <p class="hand">Decide up or down first, then pick the ratio. Check that your answer moved the way you predicted.</p>
+  </div>
+</section>
+
+<!-- ================= PLAN ================= -->
+<section class="panel" data-panel="plan" hidden>
+  <div class="stack">
+    <span class="eyebrow">Chemistry (CP) · Midterm · Units 1–3</span>
+    <h1>Everything for the chemistry midterm</h1>
+    <p class="lede">Built from the Midterm and Final Exam Review sheet on ehillel, every Unit 1 worksheet and review guide, and all of your Unit 2 and Unit 3 notes, worksheets, labs, and reviews.</p>
+  </div>
+  <ol class="steps">
+    <li data-n="1"><h3>Take the pre-test</h3><p class="time">about 12 min</p><p>15 questions, five per unit.</p></li>
+    <li data-n="2"><h3>Work through the study guide</h3><p class="time">2–3 hours over a few days</p><p>Twelve sections. Try every worked problem on paper before opening the answer.</p></li>
+    <li data-n="3"><h3>Drill the flashcards</h3><p class="time">15 min, twice</p><p>Constants, prefixes, and definitions.</p></li>
+    <li data-n="4"><h3>Take the post-test</h3><p class="time">12 min</p><p>Same topics, new questions.</p></li>
+    <li data-n="5" class="red"><h3>Take the mock midterm</h3><p class="time">60–75 min</p><p>Multiple choice, the review sheet's calculations, and written explanations.</p></li>
+    <li data-n="6"><h3>Night before: the 2-hour review tab</h3><p class="time">2 hours</p><p>Everything condensed, with a timer.</p></li>
+  </ol>
+  <div class="stack">
+    <h2>What you need to know</h2>
+    <p class="muted">Click a topic to jump to it in the study guide. Tick the box when you can do it without looking. Your ticks are saved in this browser.</p>
+    <div class="topics" id="topicList"></div>
+  </div>
+  <div class="fb info"><b>Where this came from</b>Midterm review: the "Chemistry Review 2026-2027" sheet (Units 1–3 section; its answer key only covers Units 5–8, so the Unit 1–3 answers here are worked out and checked). Unit 1: Worksheet 2 (Reading Scales), Metric Conversions, Unit Conversions, Dimensional Analysis, Worksheet 4 and its key (applied density), and the Unit 1 Review Guide. Units 2 and 3: your full notes, worksheets, Boyle's law lab, Icy-Hot lab, and review sheets. Unit 4 is not on this midterm, so it's left out.</div>
+</section>
+
+<!-- ================= PRE ================= -->
+<section class="panel" data-panel="pre" hidden>
+  <div class="stack">
+    <span class="eyebrow">Step 1 · Before studying</span>
+    <h1>Pre-test</h1>
+    <p class="lede">15 questions, five per unit. Use a calculator. No notes.</p>
+  </div>
+  <div class="stack" id="preQ"></div>
+  <div class="row"><button class="btn" id="preSubmit">Submit pre-test</button><button class="btn ghost" id="preReset">Start over</button></div>
+  <div class="stack" id="preResult"></div>
+</section>
+
+<!-- ================= GUIDE ================= -->
+<section class="panel" data-panel="guide" hidden>
+  <div class="stack">
+    <span class="eyebrow">Step 2 · Learn it</span>
+    <h1>Study guide</h1>
+    <p class="lede">Each section ends with the matching worksheet and review questions, worked out. Try them on paper before opening the answer.</p>
+    <nav class="toc" aria-label="Guide sections">
+      <a class="chip" href="#s-review" data-jump="s-review">Midterm review sheet</a>
+      <a class="chip" href="#s-sig" data-jump="s-sig">1 Sig figs</a>
+      <a class="chip" href="#s-conv" data-jump="s-conv">2 Conversions</a>
+      <a class="chip" href="#s-dens" data-jump="s-dens">3 Density</a>
+      <a class="chip" href="#s-ktemp" data-jump="s-ktemp">4 Temperature &amp; Kelvin</a>
+      <a class="chip" href="#s-press" data-jump="s-press">5 Pressure</a>
+      <a class="chip" href="#s-laws" data-jump="s-laws">6 P, V, T, n</a>
+      <a class="chip" href="#s-factor" data-jump="s-factor">7 Gas calculations</a>
+      <a class="chip" href="#s-boyle" data-jump="s-boyle">8 Boyle's lab</a>
+      <a class="chip" href="#s-energy" data-jump="s-energy">9 Energy &amp; bar graphs</a>
+      <a class="chip" href="#s-curves" data-jump="s-curves">10 Heating curves</a>
+      <a class="chip" href="#s-heat" data-jump="s-heat">11 Energy calculations</a>
+      <a class="chip" href="#s-icy" data-jump="s-icy">12 Icy-Hot lab</a>
+      <a class="chip" href="#s-vocab" data-jump="s-vocab">Vocabulary</a>
+    </nav>
+  </div>
+
+  <div class="sec" id="s-review">
+    <h2><span class="num">START HERE</span>The midterm review sheet, worked out</h2>
+    <p>These are the exact Unit 1–3 problems from the "Chemistry Review 2026-2027" sheet on ehillel. Expect questions just like them.</p>
+    <details class="work"><summary>Unit 1 · Mercury has a density of 13.6 g/mL. What volume does 112.0 g occupy?</summary><div><p>V = m ÷ D = 112.0 g ÷ 13.6 g/mL = <span class="ans">8.24 mL</span> (3 sig figs, from 13.6).</p></div></details>
+    <details class="work"><summary>Unit 1 · A 54 cm³ gold-colored cube has a mass of 980 g. Gold is 19.3 g/cm³. Is it pure gold?</summary><div><p>D = 980 g ÷ 54 cm³ = <span class="ans">18 g/cm³</span>. That is not 19.3 g/cm³, so it is <b>not pure gold</b>. Density is a characteristic property, so a different density means a different substance (or a mixture).</p></div></details>
+    <details class="work"><summary>Unit 2 · New pressure if 250 cm³ at standard pressure is compressed to 150 cm³?</summary><div><p>n and T are constant. Volume goes down, so pressure goes up (factor &gt; 1). P = 760 mmHg × (250/150) = <span class="ans">1,267 mmHg = 1.67 atm</span>.</p></div></details>
+    <details class="work"><summary>Unit 2 · New volume if 250 cm³ at 25 °C and 730 mmHg is changed to STP?</summary><div><p>STP = 273 K and 760 mmHg. Pressure rises 730 → 760, so volume shrinks: × (730/760). Temperature falls 298 K → 273 K, so volume shrinks: × (273/298). V = 250 × (730/760) × (273/298) = <span class="ans">220 cm³</span>.</p></div></details>
+    <details class="work"><summary>Unit 2 · Predict and explain the effect of changing P, V, or T</summary><div><p>Use collisions. Smaller volume means particles hit the walls more often, so P rises. Higher Kelvin temperature means faster particles hit harder and more often, so P rises (or V rises if the container can expand). More particles mean more collisions, so P rises.</p></div></details>
+    <details class="work"><summary>Unit 3 · Sketch and calculate: 150 g of ice at −10 °C → 150 g of liquid water at 0 °C</summary><div><p><b>Curve</b>: a rising slope from −10 °C to 0 °C (ice warming), then a flat line at 0 °C (melting) that ends when all of it is liquid.</p><p>Q₁ = mcΔT = 150 g × 2.10 J/g·°C × 10 °C = 3,150 J<br>Q₂ = mH<sub>f</sub> = 150 g × 334 J/g = 50,100 J<br>Total = <span class="ans">53,250 J ≈ 53.3 kJ</span></p></div></details>
+    <details class="work"><summary>Unit 3 · Sketch and calculate: 200 g of water at 40 °C → half boiled away at 100 °C</summary><div><p><b>Curve</b>: a rising slope from 40 °C to 100 °C, then a flat line at 100 °C (boiling) that stops partway, since only half boils.</p><p>Q₁ = 200 g × 4.184 J/g·°C × 60 °C = 50,208 J<br>Q₂ = mH<sub>v</sub> = <b>100 g</b> × 2260 J/g = 226,000 J (only half the mass boils)<br>Total = <span class="ans">276,208 J ≈ 276 kJ</span></p></div></details>
+  </div>
+
+  <div class="sec" id="s-sig">
+    <h2><span class="num">UNIT 1 · SECTION 1</span>Measurement, significant figures, scientific notation</h2>
+    <ul>
+      <li><b>Reading scales</b> (Worksheet 2): record every certain digit plus <b>one estimated digit</b> between the smallest markings. The estimated digit is still significant. The <b>uncertainty</b> (±) is usually about a tenth of the smallest division.</li>
+      <li><b>Counting sig figs</b>: nonzero digits always count; zeros <i>between</i> nonzero digits count; zeros at the <i>end after a decimal point</i> count; <b>leading zeros never count</b>. 0.0605 cm → 3; 20.50 mg → 4; 0.100800 L → 6.</li>
+      <li><b>Multiplying or dividing</b>: round to the <b>fewest sig figs</b> of any measurement. (4.51 × 10⁴ cm)(3.74 × 10⁷ cm) = 1.69 × 10¹² cm².</li>
+      <li><b>Adding or subtracting</b>: round to the <b>fewest decimal places</b>.</li>
+      <li><b>Scientific notation</b>: one nonzero digit before the decimal × a power of 10. 0.000028 = 2.8 × 10⁻⁵; 3953 × 10⁻⁶ = 3.953 × 10⁻³; 0.34 × 10⁷ = 3,400,000.</li>
+    </ul>
+    <details class="work"><summary>Worksheet 4 Q9 · Gold cube 4.23 cm on each edge: how many sig figs in its mass, and why?</summary><div><p>V = (4.23 cm)³ = 75.7 cm³; m = 75.7 × 19.3 = 1.46 × 10³ g. <b>3 sig figs</b>, because the least precise measurement (4.23 cm and 19.3 g/cm³) has 3.</p></div></details>
+  </div>
+
+  <div class="sec" id="s-conv">
+    <h2><span class="num">UNIT 1 · SECTION 2</span>Conversions and dimensional analysis</h2>
+    <div class="tw"><table><thead><tr><th>Prefix</th><th>Symbol</th><th>Size</th></tr></thead><tbody>
+      <tr><td>nano</td><td>n</td><td>10⁻⁹</td></tr><tr><td>micro</td><td>μ</td><td>10⁻⁶</td></tr><tr><td>milli</td><td>m</td><td>10⁻³</td></tr><tr><td>centi</td><td>c</td><td>10⁻²</td></tr><tr><td>kilo</td><td>k</td><td>10³</td></tr><tr><td>Mega</td><td>M</td><td>10⁶</td></tr>
+    </tbody></table></div>
+    <p>Start with the given fact, then multiply by a factor with the <b>wanted unit on top</b> and the <b>old unit on the bottom</b>, so the old unit cancels. For two prefixes, go through the base unit first (kg → g → μg).</p>
+    <details class="work"><summary>Unit Conversions homework (all 12)</summary><div><p>1) 55 g = <span class="ans">55,000 mg</span> · 2) 0.00048 km = <span class="ans">480 mm</span> · 3) 62 L = <span class="ans">6.2 × 10⁷ μL</span> · 4) 0.00039 s = <span class="ans">3.9 × 10⁵ ns</span> · 5) 175 kg = <span class="ans">1.75 × 10¹¹ μg</span> · 6) 0.0000083 ML = <span class="ans">8,300 mL</span> · 7) a microliter is <b>1,000×</b> smaller than a milliliter · 8) a kilometer is <b>10⁶</b> (1,000,000) times larger than a millimeter · 9) 10⁻³ m = <b>millimeter</b> · 10) 1,000 mL = <b>liter</b> · 11) 10⁻⁶ g = <b>microgram</b> · 12) 10⁻⁹ s = <b>nanosecond</b>.</p></div></details>
+    <details class="work"><summary>Dimensional Analysis problems 5–10</summary><div><p>6.85 g = <span class="ans">6.85 × 10⁶ μg</span>; 32.7 nm = <span class="ans">3.27 × 10⁻⁸ m</span>.<br>Seconds in 365.24 days: 365.24 × 24 × 60 × 60 = <span class="ans">3.1557 × 10⁷ s</span>.<br>3.78681 × 10⁹ s ÷ (3.15567 × 10⁷ s/yr) = <span class="ans">120.000 years</span>.<br>1.0000 m/s × 3600 s/h ÷ (0.0254 m/in × 12 in/ft × 5280 ft/mi) = <span class="ans">2.2369 mi/h</span>.<br>13,406,190 pennies = <span class="ans">$134,061.90</span>; × 4.0 g = 5.4 × 10⁷ g = 5.4 × 10⁴ kg × 2.2 = <span class="ans">1.2 × 10⁵ lb</span>.<br>2.00 mg ÷ 5.50 μg/g = 364 g of cheese = <span class="ans">0.800 lb</span> per day.</p></div></details>
+  </div>
+
+  <div class="sec" id="s-dens">
+    <h2><span class="num">UNIT 1 · SECTION 3</span>Mass, volume, density, and graphs</h2>
+    <ul>
+      <li><b>Mass</b> = how much matter (measured on a balance); <b>volume</b> = how much space it takes up. They are different properties.</li>
+      <li><b>Density = mass ÷ volume</b> (g/mL or g/cm³; 1 mL = 1 cm³). It is a <b>characteristic property</b>: every sample of a pure substance has the same density regardless of size.</li>
+      <li>On a <b>mass vs. volume graph</b>, the <b>slope = density</b>. Use the graph or the density as a factor to find mass or volume.</li>
+      <li>Objects less dense than a liquid float in it; denser ones sink. Water = 1.0 g/mL.</li>
+      <li><b>5% rule</b>: a y-intercept is negligible if it is less than 5% of the largest value measured; otherwise it needs an explanation.</li>
+      <li><b>Particle models</b>: solid = packed in a regular pattern; liquid = touching but jumbled; gas = far apart. Atoms don't change size or number when they change phase.</li>
+      <li><b>Conservation of mass</b>: matter isn't created or destroyed. Small changes in measured mass are measurement uncertainty, not lost matter.</li>
+    </ul>
+    <details class="work"><summary>Worksheet 4 (applied density), worked</summary><div><p>Density A = 89 g ÷ 8.0 cm³ = <span class="ans">11 g/cm³</span>; B = 80 g ÷ 10 cm³ = <span class="ans">8.0 g/cm³</span>. 70 g of B: 70 g × (1 cm³/8.0 g) = <span class="ans">8.7 cm³</span>.<br>Ethanol (0.789 g/cm³): 225 cm³ × 0.789 = <span class="ans">178 g</span>; 75.0 g ÷ 0.789 = <span class="ans">95.1 cm³</span>.<br>Water is 1.0 g/mL: each mL has a mass of 1.0 g.<br>Olive oil: 216 g ÷ 237 cm³ = <span class="ans">0.911 g/cm³</span>, denser than ethanol, so it <b>sinks</b>.<br>Gold backpack: 30 × 30 × 40 = 36,000 cm³ × 19.3 = <span class="ans">695 kg</span>, about 10× a 70-kg student.</p></div></details>
+    <details class="work"><summary>Unit 1 Review Guide, worked</summary><div><p><b>Q1</b> Mass = amount of matter; volume = space occupied.<br><b>Q2–3</b> Liquid aluminum → solid: the same atoms, packed in a neat pattern. Gas: the same atoms, far apart and random.<br><b>Q4</b> Steel wool after strong heating: iron atoms are now combined with oxygen atoms (iron oxide), so the mass increased.<br><b>Q5</b> The sugar–water mass changes (−0.07 to +0.01 g) are within measurement uncertainty: mass is <b>conserved</b> when sugar dissolves.<br><b>Q6</b> Slope 0.995 mL/cm³ means 1 mL = 1 cm³. The −11.5 mL intercept could come from measuring the container's outside (wall thickness). 11.5 ÷ about 500 = 2.3% &lt; 5%, so it is <b>negligible</b>.<br><b>Q7</b> M = 0.900 g/cm³·V − 0.420 g. The slope is the <b>density</b> (0.900 g/cm³), less than water, so the objects <b>float</b>. A 45 cm³ piece: about <span class="ans">40 g</span>.</p></div></details>
+  </div>
+
+  <div class="sec" id="s-ktemp">
+    <h2><span class="num">UNIT 2 · SECTION 4</span>Temperature, kinetic theory, and Kelvin</h2>
+    <ul>
+      <li><b>Thermal energy</b> = energy of moving particles. <b>Temperature</b> measures how fast they move. Faster particles also move farther apart, which is why things expand when heated.</li>
+      <li><b>Kinetic molecular theory</b>: all matter is tiny particles in constant random motion. Solid: vibrating in place; liquid: touching but sliding past each other; gas: fast and far apart.</li>
+      <li><b>Thermometer in warmer liquid</b>: energy flows in, the alcohol particles speed up and spread apart, the alcohol expands, and it rises in the tube. Cooler liquid: the reverse.</li>
+      <li><b>Celsius</b> is based on water: 0 °C freezing, 100 °C boiling. Its zero is arbitrary, not "no energy."</li>
+      <li><b>Kelvin (absolute)</b>: <b>K = °C + 273</b>. 0 K = −273 °C = absolute zero (extend P vs. °C back to zero pressure).</li>
+    </ul>
+    <div class="trap"><b>Trap:</b> cooling a gas from 100 °C to 50 °C does <i>not</i> halve its volume. Use 373 K → 323 K: × 0.866.</div>
+  </div>
+
+  <div class="sec" id="s-press">
+    <h2><span class="num">UNIT 2 · SECTION 5</span>Pressure, barometers, and manometers</h2>
+    <ul>
+      <li><b>Gas pressure</b> = collisions of particles with the container walls. Anything that changes how often or how hard they hit changes the pressure.</li>
+      <li><b>Atmospheric pressure</b> = air particles striking every surface (the weight of the air above). It is lower at high altitude, for example about 580 mmHg in Breckenridge, CO.</li>
+      <li><b>Barometer</b>: an upside-down mercury tube that measures air pressure, 760 mm at sea level. Mercury is used because it is about <b>13.6× denser than water</b>; a water barometer would need a tube about 10.3 m tall. A suction pump can't lift water higher than about 10 m because the atmosphere does the pushing.</li>
+      <li><b>Manometer</b>: a U-tube that measures a gas in a container. Mercury is pushed away from the stronger side. Higher on the <b>open</b> side: P<sub>gas</sub> = P<sub>room</sub> + h. Higher on the <b>flask</b> side: P<sub>gas</sub> = P<sub>room</sub> − h.</li>
+      <li><b>Units</b>: 1 atm = 760 mmHg = 14.7 psi = 101.3 kPa. 320 mmHg = 0.421 atm; 30.0 psi = 1,550 mmHg; 580 mmHg = 0.763 atm.</li>
+    </ul>
+  </div>
+
+  <div class="sec" id="s-laws">
+    <h2><span class="num">UNIT 2 · SECTION 6</span>How P, V, T, and n are related</h2>
+    <div class="tw"><table><thead><tr><th>Relationship</th><th>Held constant</th><th>Rule</th><th>Why (collisions)</th></tr></thead><tbody>
+      <tr><td>P vs. V (Boyle)</td><td>n, T</td><td>P ∝ 1/V (inverse)</td><td>Less room means particles hit the walls more often.</td></tr>
+      <tr><td>P vs. T</td><td>n, V</td><td>P ∝ T in K (direct)</td><td>Faster particles hit harder and more often.</td></tr>
+      <tr><td>V vs. T</td><td>P, n</td><td>V ∝ T in K (direct)</td><td>Harder hits push a flexible container outward until pressures match.</td></tr>
+      <tr><td>P vs. n</td><td>V, T</td><td>P ∝ n (direct)</td><td>More particles make more collisions each second.</td></tr>
+    </tbody></table></div>
+    <p><b>Predict</b>: volume cut to ⅓ → P × 3 · Kelvin T doubled → P × 2 (or V × 2) · particles doubled → P × 2 · volume doubled → P × ½.</p>
+  </div>
+
+  <div class="sec" id="s-factor">
+    <h2><span class="num">UNIT 2 · SECTION 7</span>Gas calculations with factors</h2>
+    <p>Convert every temperature to Kelvin, mark what's constant, and decide whether the unknown goes <b>up or down</b>. Then multiply by the ratio of the two values that changed: bigger on top if the unknown increases, smaller on top if it decreases.</p>
+    <details class="work"><summary>Worksheet 3 and Review problems</summary><div><p>250 cm³ at 1.00 atm → 150 cm³: P = 1.00 × (250/150) = <span class="ans">1.67 atm</span>.<br>Tire 105 psi at 25 °C → −5 °C: P = 105 × (268/298) = <span class="ans">94.4 psi</span>.<br>150 mL at 25 °C → 50 °C: V = 150 × (323/298) = <span class="ans">163 mL</span>.<br>25.0 mL at 725 mmHg, 20 °C → STP: V = 25.0 × (725/760) × (273/293) = <span class="ans">22.2 mL</span>.<br>250 cm³ at 25 °C, 730 mmHg → STP: <span class="ans">220 cm³</span>.</p></div></details>
+  </div>
+
+  <div class="sec" id="s-boyle">
+    <h2><span class="num">UNIT 2 · SECTION 8</span>Boyle's law lab</h2>
+    <ul>
+      <li><b>Setup</b>: a 20 mL syringe on a gas pressure sensor. Enter each volume and <b>add 0.8 mL</b> for the air inside the sensor. Wait for the pressure to stabilize.</li>
+      <li><b>Held constant</b>: temperature and number of particles.</li>
+      <li><b>Results</b>: P vs. V curves downward (inverse); the power fit gives an exponent of about −1; <b>PV = k ≈ 1102 kPa·mL</b> stays constant; P vs. 1/V is a straight line through the origin.</li>
+      <li>Double V → P halves; halve V → P doubles; triple V → P is one-third. Predict at 40.0 mL: 1101.7 ÷ 40.0 = 27.5 kPa.</li>
+      <li><b>Sources of error</b>: an air leak (n changes), warming the syringe with your hand (T changes), not waiting for a stable reading, forgetting the 0.8 mL.</li>
+    </ul>
+  </div>
+
+  <div class="sec" id="s-energy">
+    <h2><span class="num">UNIT 3 · SECTION 9</span>Energy storage, transfer, and bar graphs</h2>
+    <ul>
+      <li><b>E<sub>th</sub></b> (thermal): stored in particle motion. Depends on mass and speed, and changes when temperature changes.</li>
+      <li><b>E<sub>ph</sub></b> (phase): stored in the arrangement of attracting particles. Solid &lt; liquid &lt; gas. It changes during phase changes; separating particles requires energy.</li>
+      <li><b>E<sub>ch</sub></b> (chemical): bonds within molecules. It changes only when new substances form.</li>
+      <li>Energy transfers by <b>heating (Q)</b>, working (W), or radiating (R), always from hotter to colder. Freezing and condensing <b>release</b> energy.</li>
+      <li><b>System</b> = what you're studying (the circle); <b>surroundings</b> = everything else.</li>
+      <li><b>Bar graph conventions</b>: E<sub>ph</sub> solid 1, liquid 2, gas 4. E<sub>th</sub> hot 4, room temperature 2, cold liquid 1, below freezing ½. <b>Q = final total − initial total</b> (positive = energy in).</li>
+      <li>A bathtub and a cup of water at 40 °C: same particle speed, but the bathtub has far more E<sub>th</sub> (more mass).</li>
+      <li>KMT: energy added to a sample either speeds particles up (temperature rises) <i>or</i> pulls them apart (phase change), not both at once.</li>
+    </ul>
+  </div>
+
+  <div class="sec" id="s-curves">
+    <h2><span class="num">UNIT 3 · SECTION 10</span>Heating and cooling curves</h2>
+    <ul>
+      <li><b>Sloped</b> section: one phase present, temperature changing, E<sub>th</sub> changing. Use <b>Q = mcΔT</b>.</li>
+      <li><b>Flat</b> section (plateau): two phases present, phase change, E<sub>ph</sub> changing. Use <b>Q = mH<sub>f</sub></b> at the melting/freezing point or <b>Q = mH<sub>v</sub></b> at the boiling/condensing point.</li>
+      <li>Melting point = freezing point (water 0 °C); boiling point = condensing point (water 100 °C).</li>
+      <li>The boiling plateau is about 7× longer than melting because H<sub>v</sub> (2260 J/g) ≈ 7 × H<sub>f</sub> (334 J/g): gas particles must break completely free.</li>
+      <li>To sketch a curve from a description, place the melting and boiling points on the temperature axis and draw a slope for each single phase and a flat line for each change.</li>
+    </ul>
+  </div>
+
+  <div class="sec" id="s-heat">
+    <h2><span class="num">UNIT 3 · SECTION 11</span>Energy calculations</h2>
+    <div class="eq wrap-ok"><span class="hi">Q = mcΔT</span> · <span class="hi">Q = mH<sub>f</sub></span> (334 J/g) · <span class="hi">Q = mH<sub>v</sub></span> (2260 J/g) · c<sub>ice</sub> 2.10 · c<sub>liquid water</sub> 4.184 J/g·°C (your notes round it to 4.18)</div>
+    <ul>
+      <li><b>Specific heat (c)</b> = joules needed to raise 1 g by 1 °C. Q is proportional to mass and to ΔT: double the mass and triple ΔT gives 6× the energy.</li>
+      <li><b>Multi-step</b>: sketch the curve, find Q for each section, then add. If you're given the total, subtract the known steps to find what's left.</li>
+      <li>Conversions: 1 kJ = 1,000 J · 1 kcal = 4.18 kJ.</li>
+    </ul>
+    <details class="work"><summary>Practice: 50.0 g of ice at −20 °C to steam at 100 °C</summary><div><p>Warm ice: 50.0 × 2.10 × 20 = 2,100 J · Melt: 50.0 × 334 = 16,700 J · Warm water: 50.0 × 4.184 × 100 = 20,920 J · Boil: 50.0 × 2260 = 113,000 J · Total = <span class="ans">152,720 J ≈ 153 kJ</span>.</p></div></details>
+  </div>
+
+  <div class="sec" id="s-icy">
+    <h2><span class="num">UNIT 3 · SECTION 12</span>The Icy-Hot lab</h2>
+    <p>A beaker of ice water was heated steadily while the temperature was recorded until the water had been boiling for a few minutes.</p>
+    <ul>
+      <li><b>Flat near 0 °C</b>: ice melting. Energy goes into E<sub>ph</sub>, so the temperature doesn't rise. Solid and liquid are both present.</li>
+      <li><b>Steady straight rise</b> (about 13–14 °C per minute): only liquid. Energy goes into E<sub>th</sub>.</li>
+      <li><b>Flat near 99–100 °C</b>: boiling. Energy goes into E<sub>ph</sub>; liquid and gas are present.</li>
+      <li><b>Why not exactly 100 °C?</b> Water boils at 100 °C only at standard pressure (760 mmHg). Lower air pressure or probe calibration explains small differences.</li>
+    </ul>
+  </div>
+
+  <div class="sec" id="s-vocab">
+    <h2><span class="num">VOCABULARY</span>Terms from the review sheet</h2>
+    <div class="tw"><table><tbody>
+      <tr><td><b>Density</b></td><td>Mass per unit volume (m ÷ V), a characteristic property of a substance</td></tr>
+      <tr><td><b>Significant figures</b></td><td>The certain digits in a measurement plus one estimated digit</td></tr>
+      <tr><td><b>Pressure / air pressure</b></td><td>Force from particle collisions on a surface / pressure of the atmosphere on everything</td></tr>
+      <tr><td><b>Absolute temperature</b></td><td>Temperature measured from absolute zero (Kelvin)</td></tr>
+      <tr><td><b>Kelvin scale</b></td><td>K = °C + 273; 0 K = −273 °C, where particle motion is lowest</td></tr>
+      <tr><td><b>Energy</b></td><td>The ability to cause change; stored as E<sub>th</sub>, E<sub>ph</sub>, E<sub>ch</sub> and transferred by Q, W, R</td></tr>
+      <tr><td><b>Heat</b></td><td>Energy transferred because of a temperature difference (Q)</td></tr>
+      <tr><td><b>Temperature</b></td><td>A measure of the average speed (thermal energy) of the particles</td></tr>
+      <tr><td><b>Specific heat</b></td><td>Energy needed to raise 1 g of a substance by 1 °C</td></tr>
+      <tr><td><b>Joule</b></td><td>The SI unit of energy (J)</td></tr>
+      <tr><td><b>Heat of fusion / vaporization</b></td><td>Energy per gram to melt (334 J/g) / to boil (2260 J/g) water</td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+
+<!-- ================= CARDS ================= -->
+<section class="panel" data-panel="cards" hidden>
+  <div class="stack">
+    <span class="eyebrow">Step 3 · Memorize it</span>
+    <h1>Flashcards</h1>
+    <p class="lede">Say the answer before you flip. Use the unit buttons to drill one unit at a time.</p>
+  </div>
+  <div class="fc-wrap">
+    <div class="row" id="fcUnits"></div>
+    <div class="row" style="justify-content:space-between"><span class="timer" id="fcCount"></span><button class="btn ghost" id="fcShuffle">Shuffle</button></div>
+    <button class="fc" id="fc" aria-live="polite"><div class="fc-in"><div class="fc-face front"><span class="eyebrow" id="fcTag"></span><div class="big" id="fcFront"></div><span class="muted" style="font-size:14px">Tap to flip</span></div><div class="fc-face back"><span class="eyebrow">Answer</span><div id="fcBack"></div></div></div></button>
+    <div class="row"><button class="btn ghost" id="fcAgain">Still learning</button><button class="btn" id="fcGot">Got it</button></div>
+  </div>
+</section>
+
+<!-- ================= POST ================= -->
+<section class="panel" data-panel="post" hidden>
+  <div class="stack">
+    <span class="eyebrow">Step 4 · After studying</span>
+    <h1>Post-test</h1>
+    <p class="lede">Same topics, all new questions. Submit to compare with your pre-test.</p>
+  </div>
+  <div class="stack" id="postQ"></div>
+  <div class="row"><button class="btn" id="postSubmit">Submit post-test</button><button class="btn ghost" id="postReset">Start over</button></div>
+  <div class="stack" id="postResult"></div>
+</section>
+
+<!-- ================= EXAM ================= -->
+<section class="panel" data-panel="exam" hidden>
+  <div class="stack">
+    <span class="eyebrow">Step 5 · Dress rehearsal</span>
+    <h1>Mock midterm</h1>
+    <p class="lede">Three parts: multiple choice, calculation problems like the review sheet, and written explanations. Use the constants: H<sub>f</sub> 334 J/g, H<sub>v</sub> 2260 J/g, c<sub>ice</sub> 2.10, c<sub>water</sub> 4.184 J/g·°C, 1 atm = 760 mmHg.</p>
+    <div class="row"><button class="btn ghost" id="timerBtn">Start timer</button><span class="timer" id="timerOut">Not timed</span></div>
+  </div>
+  <div class="stack" id="examQ"></div>
+  <div class="row"><button class="btn" id="examSubmit">Submit exam</button><button class="btn ghost" id="examReset">Start over</button></div>
+  <div class="stack" id="examResult"></div>
+</section>
+
+</main>
+
+<script>
+(function(){
+const $ = s => document.querySelector(s);
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem('cmid-'+k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem('cmid-'+k, JSON.stringify(v)); }catch(e){} }
+};
+
+/* ---------- tabs ---------- */
+const tabs = [...document.querySelectorAll('.tab')];
+const TABS = ['quick','plan','pre','guide','cards','post','exam'];
+function show(name){
+  if(!document.querySelector('[data-panel="'+name+'"]')) name = 'quick';
+  tabs.forEach(t => t.setAttribute('aria-selected', t.dataset.tab === name ? 'true' : 'false'));
+  document.querySelectorAll('[data-panel]').forEach(p => p.hidden = p.dataset.panel !== name);
+  store.set('tab', name);
+}
+function jumpTo(el){ if(!el) return; window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - 70)); }
+function bindJumps(root){
+  root.querySelectorAll('[data-jump]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault(); show('guide'); jumpTo(document.getElementById(a.dataset.jump));
+  }));
+}
+tabs.forEach(t => t.addEventListener('click', () => { show(t.dataset.tab); window.scrollTo(0,0); }));
+bindJumps(document);
+const h = (location.hash||'').slice(1);
+show(TABS.includes(h) ? h : store.get('tab','quick'));
+
+/* On phones, multi-column tables become stacked cards labeled with their column names. */
+document.querySelectorAll('.tw').forEach(w=>{
+  const ths=[...w.querySelectorAll('thead th')].map(th=>th.textContent.trim()); if(!ths.length) return;
+  w.classList.add('cards');
+  w.querySelectorAll('tbody tr').forEach(tr=>[...tr.children].forEach((td,i)=>td.setAttribute('data-l', ths[i]||'')));
+});
+
+/* ---------- 2-hour timer ---------- */
+(function(){
+  const B=[['Pre-test',12],['Read the sheet',40],['Flashcards',15],['Mock midterm',45],['Final review',8]];
+  const total = B.reduce((s,b)=>s+b[1],0);
+  const btn=$('#qTimerBtn'), out=$('#qTimer'), pill=$('#qPill'), items=[...document.querySelectorAll('#qSteps li')];
+  let t0=store.get('qstart',null), iv=null;
+  function stop(msg){ if(iv){clearInterval(iv);iv=null;} t0=null; store.set('qstart',null); btn.textContent='Start 2-hour timer'; out.textContent=msg; pill.hidden=true; items.forEach(li=>li.classList.remove('now')); }
+  function tick(){
+    const m=(Date.now()-t0)/60000; let acc=0,k=0;
+    for(;k<B.length;k++){ if(m<acc+B[k][1]) break; acc+=B[k][1]; }
+    if(k>=B.length){ stop('Done. Go to sleep!'); return; }
+    items.forEach((li,i)=>li.classList.toggle('now',i===k));
+    const left=Math.ceil((acc+B[k][1]-m)*60), mm=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
+    out.textContent='Step '+(k+1)+' of 5: '+B[k][0]+' · '+mm+' left'; pill.textContent='Step '+(k+1)+': '+B[k][0]+' · '+mm; pill.hidden=false;
+  }
+  function start(){ btn.textContent='Stop timer'; tick(); iv=setInterval(tick,1000); }
+  btn.addEventListener('click',()=>{ if(iv){ stop('Timer stopped'); return; } t0=Date.now(); store.set('qstart',t0); start(); });
+  pill.addEventListener('click',()=>{ show('quick'); window.scrollTo(0,0); });
+  document.querySelectorAll('[data-panel="quick"] [data-go]').forEach(b=>b.addEventListener('click',()=>{ show(b.dataset.go); window.scrollTo(0,0); }));
+  if(t0 && Date.now()-t0 < total*60000) start(); else if(t0) stop('Not started');
+})();
+
+/* ---------- topics ---------- */
+const TOPICS = {
+  sig:    {u:1, name:'Sig figs & notation', sec:'s-sig', can:'Read a scale to one estimated digit; count sig figs; round products and sums correctly; use scientific notation'},
+  conv:   {u:1, name:'Conversions', sec:'s-conv', can:'Use metric prefixes (n, μ, m, c, k, M) and factor-label setups, including multi-step problems'},
+  dens:   {u:1, name:'Density & graphs', sec:'s-dens', can:'Solve D = m/V problems, read density as a slope, apply the 5% rule, and explain conservation of mass'},
+  ktemp:  {u:2, name:'Temperature & Kelvin', sec:'s-ktemp', can:'Explain temperature with particle speed, the thermometer, and why gas problems need Kelvin'},
+  press:  {u:2, name:'Pressure', sec:'s-press', can:'Explain gas and air pressure, barometers, read manometers, and convert atm, mmHg, psi, kPa'},
+  laws:   {u:2, name:'P, V, T, n', sec:'s-laws', can:'Predict how P, V, T, n affect each other and explain each with particle collisions'},
+  factor: {u:2, name:'Gas calculations', sec:'s-factor', can:'Solve one- and two-step gas problems with the factor method, including STP'},
+  boyle:  {u:2, name:'Boyle\'s lab', sec:'s-boyle', can:'Describe the lab, what was constant, PV = k, the graphs, and sources of error'},
+  energy: {u:3, name:'Energy & bar graphs', sec:'s-energy', can:'Define Eth, Eph, Ech; give the direction of energy flow; draw bar graphs with Q'},
+  curves: {u:3, name:'Heating curves', sec:'s-curves', can:'Label phases on a curve, say which energy changes, and pick mcΔT or mH for each part'},
+  heat:   {u:3, name:'Energy calculations', sec:'s-heat', can:'Solve Q = mcΔT, mHf, mHv and multi-step problems like the review sheet'},
+  icy:    {u:3, name:'Icy-Hot lab', sec:'s-icy', can:'Explain each part of the Icy-Hot graph in terms of Eth and Eph'}
+};
+const ticks = store.get('ticks', {});
+$('#topicList').innerHTML = Object.entries(TOPICS).map(([k,t]) =>
+  `<div class="topic"><input type="checkbox" id="tk-${k}" data-k="${k}" aria-label="I can do this: ${t.name}" ${ticks[k]?'checked':''}><a href="#${t.sec}" data-jump="${t.sec}"><b>${t.u?'Unit '+t.u+' · ':''}${t.name} →</b><span>${t.can}</span></a></div>`).join('');
+bindJumps($('#topicList'));
+$('#topicList').addEventListener('change', e => { const k = e.target.dataset.k; if(!k) return; ticks[k] = e.target.checked; store.set('ticks', ticks); });
+
+/* ---------- question banks ---------- */
+const PRE = [
+  {t:"sig", q:"How many significant figures are in 0.0605 cm?", o:["3","4","5","2"], a:0, ex:"Leading zeros don't count; the zero between 6 and 5 does."},
+  {t:"sig", q:"(4.51 × 10⁴ cm) × (3.74 × 10⁷ cm) = ?", o:["1.69 × 10¹² cm²","1.687 × 10¹² cm²","1.7 × 10¹¹ cm²","8.25 × 10¹¹ cm²"], a:0, ex:"Multiply 4.51 × 3.74 = 16.9, add exponents, and keep 3 sig figs."},
+  {t:"conv", q:"How many milligrams are in 55 grams?", o:["55,000 mg","0.055 mg","5,500 mg","550 mg"], a:0, ex:"55 g × (1000 mg / 1 g) = 55,000 mg."},
+  {t:"dens", q:"Mercury has a density of 13.6 g/mL. What volume does 112.0 g occupy?", o:["8.24 mL","1523 mL","0.121 mL","98.4 mL"], a:0, ex:"V = m ÷ D = 112.0 ÷ 13.6 = 8.24 mL."},
+  {t:"dens", q:"On a mass vs. volume graph, the slope equals the…", o:["density","mass","volume","temperature"], a:0, ex:"Slope = Δmass / Δvolume = density."},
+  {t:"ktemp", q:"Convert 25 °C to Kelvin.", o:["298 K","248 K","−248 K","273 K"], a:0, ex:"K = °C + 273 = 298 K."},
+  {t:"press", q:"What does gas pressure measure?", o:["Particle collisions with the walls","The size of each of the gas particles","How much each gas particle weighs","The speed of sound through the gas"], a:0, ex:"More or harder collisions with the walls means more pressure."},
+  {t:"laws", q:"If the volume of a gas is cut to ⅓ (n and T constant), the pressure…", o:["triples","is cut to ⅓","stays the same","doubles"], a:0, ex:"P ∝ 1/V: a third of the volume gives three times the pressure."},
+  {t:"factor", q:"250 cm³ of gas at 1.00 atm is compressed to 150 cm³ (n, T constant). New pressure?", o:["1.67 atm","0.600 atm","1.00 atm","2.50 atm"], a:0, ex:"Volume down, so pressure up: 1.00 × 250/150 = 1.67 atm."},
+  {t:"press", q:"1 atm equals…", o:["760 mmHg","273 mmHg","100 mmHg","14.7 mmHg"], a:0, ex:"1 atm = 760 mmHg = 14.7 psi = 101.3 kPa."},
+  {t:"energy", q:"Phase energy (Eph) changes during…", o:["melting and boiling","warming a liquid","cooling a solid","any temperature change"], a:0, ex:"Eph changes when particles are pulled apart or come together."},
+  {t:"curves", q:"On a heating curve, a flat section means…", o:["a phase change is happening","the temperature is rising","no energy is being added","the substance is a gas only"], a:0, ex:"Energy goes into Eph, so the temperature stays constant."},
+  {t:"heat", q:"Energy to warm 50.0 g of liquid water from 20.0 °C to 30.0 °C? (c = 4.18 J/g·°C)", o:["2,090 J","209 J","20,900 J","6,270 J"], a:0, ex:"Q = mcΔT = 50.0 × 4.18 × 10.0 = 2,090 J."},
+  {t:"heat", q:"Energy to melt 10.0 g of ice at 0 °C? (Hf = 334 J/g)", o:["3,340 J","22,600 J","33.4 J","41.8 J"], a:0, ex:"Q = mHf = 10.0 × 334 = 3,340 J."},
+  {t:"icy", q:"In the Icy-Hot lab, the temperature stayed near 100 °C for a while because…", o:["energy went into boiling","the burner was turned off","the thermometer was broken","the water was losing energy"], a:0, ex:"During boiling, energy goes into Eph, not Eth."}
+];
+const POST = [
+  {t:"sig", q:"How many significant figures are in 20.50 mg?", o:["4","3","2","5"], a:0, ex:"The final zero after the decimal point is significant."},
+  {t:"sig", q:"Which is 0.000028 in scientific notation?", o:["2.8 × 10⁻⁵","2.8 × 10⁻⁴","28 × 10⁻⁵","2.8 × 10⁵"], a:0, ex:"Move the decimal 5 places right, so the exponent is −5."},
+  {t:"conv", q:"How many millimeters are in 0.00048 km?", o:["480 mm","0.48 mm","48 mm","4,800 mm"], a:0, ex:"0.00048 km × 1000 m/km × 1000 mm/m = 480 mm."},
+  {t:"dens", q:"A 980 g metal cube has a volume of 54 cm³. Gold is 19.3 g/cm³. The cube is…", o:["not pure (18 g/cm³)","pure gold (19.3 g/cm³)","pure gold (52.9 g/cm³)","not gold (0.055 g/cm³)"], a:0, ex:"980 ÷ 54 = 18 g/cm³, which doesn't match gold's density."},
+  {t:"dens", q:"Olive oil (0.911 g/cm³) is poured into ethanol (0.789 g/cm³). The oil will…", o:["sink, because it is denser","float, because it is denser","float, because it is lighter","mix evenly with the ethanol"], a:0, ex:"The denser liquid sinks."},
+  {t:"ktemp", q:"Why must gas law problems use Kelvin instead of Celsius?", o:["P and V are proportional to K, not °C","Celsius degrees are bigger than kelvins","Kelvin is the metric unit for heat","Celsius cannot measure cold gases"], a:0, ex:"Ratios only work from absolute zero, so use Kelvin."},
+  {t:"laws", q:"A balloon is heated (P and n constant). Its volume…", o:["increases","decreases","stays the same","drops to zero"], a:0, ex:"V ∝ T (in Kelvin)."},
+  {t:"press", q:"Why is mercury used in barometers instead of water?", o:["It is about 13.6 times denser","It boils at a lower temperature","It is lighter than water","It conducts electricity"], a:0, ex:"A water barometer would need a tube about 10 m tall."},
+  {t:"factor", q:"A tire at 105 psi and 25 °C cools to −5 °C (V, n constant). New pressure?", o:["94.4 psi","117 psi","21.0 psi","105 psi"], a:0, ex:"Colder, so lower: 105 × 268/298 = 94.4 psi."},
+  {t:"boyle", q:"In the Boyle's law lab, what was held constant?", o:["Temperature and particles","Pressure and volume","Volume and temperature","Pressure and amount of gas"], a:0, ex:"Boyle's law assumes constant T and n."},
+  {t:"energy", q:"On an energy bar graph, a solid has Eph = 1. A gas has Eph =…", o:["4","2","1","8"], a:0, ex:"Class convention: solid 1, liquid 2, gas 4."},
+  {t:"curves", q:"Which equation goes with a sloped section of a heating curve?", o:["Q = mcΔT","Q = mHf","Q = mHv","Q = m/V"], a:0, ex:"Sloped means the temperature is changing within one phase."},
+  {t:"heat", q:"Energy to boil 100 g of water at 100 °C? (Hv = 2260 J/g)", o:["226,000 J","33,400 J","41,800 J","22,600 J"], a:0, ex:"Q = mHv = 100 × 2260 = 226,000 J."},
+  {t:"heat", q:"For the same mass of water, which takes the most energy?", o:["Boiling it","Melting it","Warming it 1 °C","They are equal"], a:0, ex:"Hv (2260 J/g) is far larger than Hf (334) or c (4.184)."},
+  {t:"energy", q:"When liquid water freezes, energy is…", o:["released to the surroundings","absorbed from the surroundings","created inside the water","destroyed as it freezes"], a:0, ex:"Particles come together, so Eph decreases and energy leaves."}
+];
+
+const EXAM = [
+  {part:'I', title:'Multiple choice', blurb:'One best answer each. Use a calculator.', items:[
+    {type:'mc', t:"sig", q:"Which measurement has 6 significant figures?", o:["0.100800 L","0.00680 L","1.0080 L","100,800 L"], a:0, ex:"Leading zeros don't count; every digit from the first 1 onward does."},
+    {type:'mc', t:"sig", q:"When multiplying measurements, the answer should have…", o:["the fewest sig figs of any factor","the most significant figures given","the fewest decimal places given","exactly three significant figures"], a:0, ex:"Decimal places are the rule for adding and subtracting."},
+    {type:'mc', t:"conv", q:"6.85 g equals how many micrograms?", o:["6.85 × 10⁶ μg","6.85 × 10⁻⁶ μg","6.85 × 10³ μg","6.85 × 10⁹ μg"], a:0, ex:"1 g = 10⁶ μg."},
+    {type:'mc', t:"conv", q:"A microliter is how many times smaller than a milliliter?", o:["1,000","100","1,000,000","10"], a:0, ex:"10⁻⁶ ÷ 10⁻³ = 10⁻³."},
+    {type:'mc', t:"dens", q:"Ethanol is 0.789 g/cm³. What is the mass of 225 cm³?", o:["178 g","285 g","0.00351 g","225 g"], a:0, ex:"m = D × V = 0.789 × 225 = 178 g."},
+    {type:'mc', t:"dens", q:"A mass-vs-volume line has a slope of 0.900 g/cm³. An object of this substance placed in water will…", o:["float","sink","dissolve","explode"], a:0, ex:"0.900 g/cm³ is less than water's 1.0 g/cm³."},
+    {type:'mc', t:"dens", q:"Steel wool gains mass when strongly heated in air because…", o:["it combines with oxygen","heat has mass that is added","iron atoms grow larger","new iron atoms are created"], a:0, ex:"Iron atoms join oxygen atoms from the air, and mass is conserved overall."},
+    {type:'mc', t:"ktemp", q:"A thermometer is placed in warmer water. The alcohol rises because its particles…", o:["speed up and spread apart","get bigger as they warm","multiply in number","slow down and pack closer"], a:0, ex:"Particles never change size; the spaces between them grow."},
+    {type:'mc', t:"ktemp", q:"0 K (absolute zero) equals…", o:["−273 °C","0 °C","273 °C","−100 °C"], a:0, ex:"K = °C + 273, so °C = 0 − 273."},
+    {type:'mc', t:"press", q:"Atmospheric pressure is lower in the mountains because…", o:["there is less air above","the air is colder there","gravity is stronger there","the air is more humid"], a:0, ex:"Fewer air particles above means fewer collisions."},
+    {type:'mc', t:"press", q:"In a manometer, mercury is 50 mm higher on the open side. The room is at 760 mmHg. Gas pressure?", o:["810 mmHg","710 mmHg","760 mmHg","50 mmHg"], a:0, ex:"Higher on the open side means the gas pushes harder, so add: 760 + 50."},
+    {type:'mc', t:"laws", q:"Doubling the number of gas particles (V, T constant) makes the pressure…", o:["double","halve","stay the same","quadruple"], a:0, ex:"P ∝ n."},
+    {type:'mc', t:"factor", q:"150 mL of gas at 25 °C is heated to 50 °C (P, n constant). New volume?", o:["163 mL","300 mL","138 mL","75 mL"], a:0, ex:"Hotter, so bigger: 150 × 323/298 = 163 mL (not doubled)."},
+    {type:'mc', t:"curves", q:"Why is the boiling plateau longer than the melting plateau?", o:["Hv is about 7 times larger than Hf","Water boils at a higher temperature","Steam has a lower specific heat","Ice absorbs energy more slowly"], a:0, ex:"2260 J/g vs. 334 J/g."},
+    {type:'mc', t:"energy", q:"Which way does energy flow when a hot pan touches cold water?", o:["From the pan to the water","From the water to the pan","Cold flows into the pan","No energy moves at all"], a:0, ex:"Energy always flows from hotter to colder."}
+  ]},
+  {part:'II', title:'Calculation problems', blurb:'Like the review sheet and worksheets. Enter a number; small rounding differences are accepted.', items:[
+    {type:'num', t:"dens", q:"Mercury has a density of 13.6 g/mL. What volume does 112.0 g of mercury occupy?", unit:"mL", ans:8.24, tol:0.06, ex:"V = 112.0 g ÷ 13.6 g/mL = 8.24 mL."},
+    {type:'num', t:"conv", q:"How many seconds are in a solar year of 365.24 days?", unit:"s", ans:31556736, tol:6000, ex:"365.24 × 24 × 60 × 60 = 3.1557 × 10⁷ s. You can type 3.1557e7."},
+    {type:'num', t:"press", q:"Convert 320 mmHg to atmospheres.", unit:"atm", ans:0.421, tol:0.003, ex:"320 ÷ 760 = 0.421 atm."},
+    {type:'num', t:"factor", q:"250 cm³ of gas at 25 °C and 730 mmHg is changed to STP. What is the new volume?", unit:"cm³", ans:220, tol:2, ex:"250 × (730/760) × (273/298) = 220 cm³."},
+    {type:'num', t:"factor", q:"25.0 mL of gas at 725 mmHg and 20 °C is changed to STP. What is the new volume?", unit:"mL", ans:22.2, tol:0.2, ex:"25.0 × (725/760) × (273/293) = 22.2 mL."},
+    {type:'num', t:"boyle", q:"Your Boyle's lab gave k = 1101.7 kPa·mL. Predict the pressure at 40.0 mL.", unit:"kPa", ans:27.5, tol:0.2, ex:"P = k ÷ V = 1101.7 ÷ 40.0 = 27.5 kPa."},
+    {type:'num', t:"heat", q:"How much energy turns 150 g of ice at −10 °C into liquid water at 0 °C?", unit:"J", ans:53250, tol:300, ex:"150 × 2.10 × 10 = 3,150 J, plus 150 × 334 = 50,100 J, gives 53,250 J."},
+    {type:'num', t:"heat", q:"200 g of liquid water at 40 °C is heated until half of it has boiled away at 100 °C. Total energy?", unit:"J", ans:276208, tol:1500, ex:"200 × 4.184 × 60 = 50,208 J, plus 100 g × 2260 = 226,000 J, gives 276,208 J."}
+  ]},
+  {part:'III', title:'Written explanations', blurb:'Answer in complete sentences. After submitting, tick the key points you included.', items:[
+    {type:'sa', t:"dens", q:"A gold-colored cube has a mass of 980 g and a volume of 54 cm³. Explain how you would decide whether it is pure gold (19.3 g/cm³).",
+      model:'Calculate its density: 980 g ÷ 54 cm³ = 18 g/cm³. Density is a characteristic property, so every sample of pure gold has a density of 19.3 g/cm³ regardless of size. Since 18 g/cm³ does not match, the cube is not pure gold; it is probably another metal or an alloy.',
+      points:['Calculates density (about 18 g/cm³)','Says density is a characteristic property','Compares with 19.3 and concludes not pure gold']},
+    {type:'sa', t:"laws", q:"Using particle collisions, explain (a) why compressing a gas raises its pressure and (b) why heating a sealed container raises its pressure.",
+      model:'(a) With less volume, the particles travel shorter distances between walls, so they hit the walls more often. More collisions per second means higher pressure. (b) Heating gives the particles more thermal energy, so they move faster and hit the walls more often and harder. Since the volume can\'t change, the pressure rises.',
+      points:['Pressure = collisions with the walls','Smaller volume: more frequent collisions','Higher temperature: faster particles','Hit harder and more often']},
+    {type:'sa', t:"curves", q:"Describe the heating curve for ice at −20 °C heated to steam at 110 °C. For each section, name the phases present, which energy (Eth or Eph) changes, and the equation to use.",
+      model:'1) Slope from −20 °C to 0 °C: solid only, Eth increases, Q = mcΔT (c = 2.10). 2) Flat at 0 °C: solid + liquid, Eph increases, Q = mHf. 3) Slope from 0 to 100 °C: liquid only, Eth increases, Q = mcΔT (c = 4.184). 4) Flat at 100 °C: liquid + gas, Eph increases, Q = mHv; this is the longest plateau. 5) Slope above 100 °C: gas only, Eth increases.',
+      points:['Slopes = one phase, Eth, mcΔT','Melting plateau at 0 °C, Eph, mHf','Boiling plateau at 100 °C, Eph, mHv','Boiling plateau is longest (Hv > Hf)']},
+    {type:'sa', t:"icy", q:"Explain each part of the Icy-Hot lab graph (ice water heated until it boiled for several minutes).",
+      model:'At first the temperature stays near 0 °C because the ice is melting: energy goes into Eph and both solid and liquid are present. Once the ice is gone, the temperature rises steadily because energy goes into Eth of the liquid. Near 100 °C the temperature levels off again because the water is boiling: energy goes into Eph and liquid and gas are present. It may be slightly below 100 °C because the air pressure was below 760 mmHg or because of calibration.',
+      points:['Flat near 0 °C = melting, Eph','Rise = liquid warming, Eth','Flat near 100 °C = boiling, Eph','Explains why it may not be exactly 100 °C']},
+    {type:'sa', t:"boyle", q:"Summarize your Boyle's law lab: what was measured, what was held constant, what the data showed, and one source of error.",
+      model:'We trapped air in a syringe connected to a pressure sensor and measured pressure at different volumes, adding 0.8 mL for the air in the sensor. Temperature and the amount of gas were held constant. The P vs. V graph curved downward, so the relationship is inverse; PV stayed nearly constant (about 1102 kPa·mL), and P vs. 1/V was a straight line. A source of error is an air leak or warming the syringe with your hand.',
+      points:['Measured P at different V (syringe + sensor)','T and n constant','Inverse: PV = constant / P vs. 1/V straight','Names a real source of error']}
+  ]}
+];
+
+/* Shuffle answer choices with a fixed seed so the right answer isn't always in the same spot, and saved answers still line up after a reload. */
+function seeded(n){ let x = n % 233280; return ()=>{ x = (x*9301 + 49297) % 233280; return x/233280; }; }
+function mix(bank, base){
+  bank.forEach((it,k)=>{
+    if(!it.o) return;
+    const r = seeded(base + k*7919), idx = it.o.map((_,i)=>i);
+    for(let i=idx.length-1;i>0;i--){ const j=Math.floor(r()*(i+1)); [idx[i],idx[j]]=[idx[j],idx[i]]; }
+    it.o = idx.map(i=>it.o[i]); it.a = idx.indexOf(it.a);
+  });
+}
+mix(PRE, 111); mix(POST, 222); EXAM.forEach((p,pi)=>mix(p.items, 333 + pi*1000));
+
+/* ---------- rendering ---------- */
+function head(n, t){ const tp=TOPICS[t]; return `<div class="qh"><span class="qn">${n}</span><span class="tag">${tp.u?'Unit '+tp.u+' · ':''}${tp.name}</span></div>`; }
+function renderMC(item, n, name){
+  return `<div class="q" data-type="mc">${head(n,item.t)}<p class="stem">${item.q}</p>
+    <div class="opts">${item.o.map((o,i)=>`<label class="opt"><input type="radio" name="${name}" id="${name}-${i}" value="${i}"><span>${o}</span></label>`).join('')}</div><div class="fbx"></div></div>`;
+}
+function renderSA(item, n, name){
+  return `<div class="q" data-type="sa">${head(n,item.t)}<p class="stem">${item.q}</p><textarea id="${name}" aria-label="your answer"></textarea><div class="fbx"></div></div>`;
+}
+function renderNum(item, n, name){
+  return `<div class="q" data-type="num">${head(n,item.t)}<p class="stem">${item.q}</p><div class="numin"><input type="text" inputmode="decimal" id="${name}" aria-label="answer"><span class="mono muted">${item.unit}</span></div><div class="fbx"></div></div>`;
+}
+function parseNum(s){ s=String(s).trim().replace(/,/g,'').replace(/\s/g,'').replace(/[−–]/g,'-').replace(/[×x]10\^?/i,'e'); const v=parseFloat(s); return isNaN(v)?null:v; }
+const L = 'ABCDEFGHIJ';
+function renderMatch(item, n, name){
+  return `<div class="q" data-type="match">${head(n,item.t)}<p class="stem">${item.q}</p>
+    <ol class="defs">${item.defs.map((d,i)=>`<li><b>${L[i]}</b> ${d}</li>`).join('')}</ol>
+    <div class="matchgrid">${item.terms.map(([term],i)=>`<label class="mrow" id="${name}-r${i}"><span>${term}</span><select id="${name}-${i}" aria-label="definition for ${term}"><option value="">—</option>${item.defs.map((_,j)=>`<option value="${j}">${L[j]}</option>`).join('')}</select></label>`).join('')}</div><div class="fbx"></div></div>`;
+}
+function renderSort(item, n, name){
+  return `<div class="q" data-type="sort">${head(n,item.t)}<p class="stem">${item.q}</p>
+    <div class="sortgrid${item.labels.length>2?' wide':''}">${item.items.map(([thing],i)=>`<div class="srow" id="${name}-r${i}"><span>${thing}</span><div class="seg">${item.labels.map(([code,label])=>`<label><input type="radio" name="${name}-${i}" value="${code}"><span>${label}</span></label>`).join('')}</div></div>`).join('')}</div><div class="fbx"></div></div>`;
+}
+
+/* pre/post */
+function setupTest(key, bank, qEl, subBtn, resetBtn, resEl){
+  qEl.innerHTML = bank.map((it,i)=>renderMC(it, String(i+1).padStart(2,'0'), key+'q'+i)).join('');
+  const saved = store.get(key+'-answers', null);
+  if(saved){ saved.forEach((v,i)=>{ if(v!==null){ const r = document.getElementById(key+'q'+i+'-'+v); if(r) r.checked = true; } }); }
+  qEl.addEventListener('change', ()=> store.set(key+'-answers', bank.map((_,i)=>{ const c = qEl.querySelector(`input[name="${key}q${i}"]:checked`); return c ? +c.value : null; })));
+  function grade(){
+    const cards = [...qEl.querySelectorAll('.q')]; let right = 0; const byT = {};
+    bank.forEach((it,i)=>{
+      const c = qEl.querySelector(`input[name="${key}q${i}"]:checked`); const pick = c ? +c.value : null; const ok = pick === it.a; if(ok) right++;
+      byT[it.t] = byT[it.t] || [0,0]; byT[it.t][1]++; if(ok) byT[it.t][0]++;
+      cards[i].querySelectorAll('.opt').forEach((o,j)=>{ o.classList.toggle('right', j===it.a); o.classList.toggle('wrong', j===pick && !ok); });
+      cards[i].querySelector('.fbx').innerHTML = `<div class="fb ${ok?'ok':'no'}"><b>${ok?'Correct':(pick===null?'Not answered':'Not quite')}</b>${it.ex}</div>`;
+    });
+    const res = {right, total:bank.length, byT}; store.set(key+'-result', res); showResult(key, res, resEl);
+  }
+  subBtn.addEventListener('click', ()=>{ grade(); jumpTo(resEl); });
+  resetBtn.addEventListener('click', ()=>{
+    store.set(key+'-answers', null); store.set(key+'-result', null);
+    qEl.querySelectorAll('input').forEach(i=>i.checked=false);
+    qEl.querySelectorAll('.opt').forEach(o=>o.classList.remove('right','wrong'));
+    qEl.querySelectorAll('.fbx').forEach(f=>f.innerHTML=''); resEl.innerHTML=''; window.scrollTo(0,0);
+  });
+  if(store.get(key+'-result', null) && saved) grade();
+}
+function pctColor(p){ return p>=.8 ? 'var(--good)' : p>=.5 ? 'var(--warn)' : 'var(--bad)'; }
+function topicBars(byT, asPct){
+  const order = Object.keys(TOPICS).filter(t=>byT[t]);
+  return `<div class="card stack" style="gap:12px"><h3>By topic</h3><div class="bars">${order.map(t=>{ const v=byT[t]; const p=v[1]?v[0]/v[1]:0; const tp=TOPICS[t]; return `<div class="brow"><a href="#${tp.sec}" data-jump="${tp.sec}">${tp.u?'U'+tp.u+' · ':''}${tp.name}</a><div class="track"><div class="fill" style="width:${Math.max(p*100,3)}%;background:${pctColor(p)}"></div></div><span class="pct">${asPct?Math.round(p*100)+'%':v[0]+'/'+v[1]}</span></div>`; }).join('')}</div></div>`;
+}
+function showResult(key, res, el){
+  const pct = res.right/res.total;
+  const other = key==='post' ? store.get('pre-result', null) : null;
+  const weak = Object.keys(TOPICS).filter(t=>res.byT[t] && res.byT[t][0]<res.byT[t][1]);
+  el.innerHTML = `<h2>${key==='pre'?'Pre-test':'Post-test'} results</h2>
+    <div class="score"><div class="s"><div class="v" style="color:${pctColor(pct)}">${res.right}/${res.total}</div><div class="l">${Math.round(pct*100)} % correct</div></div>
+    ${other ? `<div class="s"><div class="v">${other.right}/${other.total}</div><div class="l">Pre-test score</div></div><div class="s"><div class="v" style="color:${res.right>=other.right?'var(--good)':'var(--bad)'}">${res.right-other.right>=0?'+':''}${res.right-other.right}</div><div class="l">Change since the pre-test</div></div>` : ''}</div>
+    ${topicBars(res.byT, false)}
+    ${weak.length ? `<div class="fb info"><b>Study these first</b>${weak.map(t=>`<a href="#${TOPICS[t].sec}" data-jump="${TOPICS[t].sec}">${TOPICS[t].name}</a>`).join(' · ')}</div>` : `<div class="fb ok"><b>Perfect score</b>${key==='pre'?'Still read the guide. The real midterm will ask for written explanations too.':'Go take the mock midterm.'}</div>`}
+    <div class="row"><button class="btn" data-go="${key==='pre'?'guide':'exam'}">${key==='pre'?'Go to the study guide':'Go to the mock midterm'}</button></div>`;
+  bindJumps(el);
+  el.querySelector('[data-go]').addEventListener('click', e=>{ show(e.target.dataset.go); window.scrollTo(0,0); });
+}
+setupTest('pre', PRE, $('#preQ'), $('#preSubmit'), $('#preReset'), $('#preResult'));
+setupTest('post', POST, $('#postQ'), $('#postSubmit'), $('#postReset'), $('#postResult'));
+
+/* exam */
+(function(){
+  const el = $('#examQ'); let n = 0, html = ''; const flat = [];
+  EXAM.forEach(part=>{
+    html += `<div class="part-h"><span class="eyebrow">Part ${part.part}</span><h2>${part.title}</h2><p class="muted">${part.blurb}</p></div>`;
+    part.items.forEach(it=>{
+      n++; const name='ex'+n, num=String(n).padStart(2,'0'); flat.push({...it, name, part:part.part});
+      html += it.type==='mc' ? renderMC(it,num,name) : it.type==='match' ? renderMatch(it,num,name) : it.type==='sort' ? renderSort(it,num,name) : it.type==='num' ? renderNum(it,num,name) : renderSA(it,num,name);
+    });
+  });
+  el.innerHTML = html;
+  const cards = [...el.querySelectorAll('.q')];
+
+  const saved = store.get('exam-answers', {});
+  flat.forEach(it=>{
+    const v = saved[it.name]; if(v===undefined || v===null) return;
+    if(it.type==='mc'){ const r=document.getElementById(it.name+'-'+v); if(r) r.checked=true; }
+    else if(it.type==='match'){ v.forEach((x,i)=>{ const s=document.getElementById(it.name+'-'+i); if(s && x!==null) s.value=x; }); }
+    else if(it.type==='sort'){ v.forEach((x,i)=>{ if(x){ const r=el.querySelector(`input[name="${it.name}-${i}"][value="${x}"]`); if(r) r.checked=true; } }); }
+    else { const i=document.getElementById(it.name); if(i) i.value=v; }
+  });
+  function save(){
+    const a = {};
+    flat.forEach(it=>{
+      if(it.type==='mc'){ const c=el.querySelector(`input[name="${it.name}"]:checked`); a[it.name]=c?+c.value:null; }
+      else if(it.type==='match'){ a[it.name]=it.terms.map((_,i)=>{ const s=document.getElementById(it.name+'-'+i).value; return s===''?null:s; }); }
+      else if(it.type==='sort'){ a[it.name]=it.items.map((_,i)=>{ const c=el.querySelector(`input[name="${it.name}-${i}"]:checked`); return c?c.value:null; }); }
+      else a[it.name]=document.getElementById(it.name).value;
+    });
+    store.set('exam-answers', a);
+  }
+  el.addEventListener('input', save);
+  el.addEventListener('change', e=>{ if(!e.target.closest('.points')) save(); });
+
+  const saTicks = store.get('exam-sa', {});
+  function grade(){
+    flat.forEach((it,i)=>{
+      const card = cards[i], fb = card.querySelector('.fbx');
+      if(it.type==='mc'){
+        const c=el.querySelector(`input[name="${it.name}"]:checked`); const pick=c?+c.value:null; const ok = pick===it.a; it.got=ok?1:0; it.max=1;
+        card.querySelectorAll('.opt').forEach((o,j)=>{ o.classList.toggle('right', j===it.a); o.classList.toggle('wrong', j===pick && !ok); });
+        fb.innerHTML = `<div class="fb ${ok?'ok':'no'}"><b>${ok?'Correct':(pick===null?'Not answered':'Not quite')}</b>${it.ex}</div>`;
+      } else if(it.type==='match'){
+        it.max = it.terms.length; it.got = 0; const misses = [];
+        it.terms.forEach(([term, ans], j)=>{
+          const v = document.getElementById(it.name+'-'+j).value; const ok = v!=='' && +v===ans; if(ok) it.got++; else misses.push(`${term} = ${L[ans]}`);
+          const row = document.getElementById(it.name+'-r'+j); row.classList.toggle('right', ok); row.classList.toggle('wrong', !ok);
+        });
+        fb.innerHTML = `<div class="fb ${misses.length?'no':'ok'}"><b>${it.got}/${it.max} correct</b>${misses.length?'Fix: '+misses.join(' · ')+'. ':''}${it.ex}</div>`;
+      } else if(it.type==='sort'){
+        it.max = it.items.length; it.got = 0; const misses = []; const lab = Object.fromEntries(it.labels);
+        it.items.forEach(([thing, ans], j)=>{
+          const c = el.querySelector(`input[name="${it.name}-${j}"]:checked`); const ok = c && c.value===ans; if(ok) it.got++; else misses.push(`${thing} (${lab[ans]})`);
+          const row = document.getElementById(it.name+'-r'+j); row.classList.toggle('right', !!ok); row.classList.toggle('wrong', !ok);
+        });
+        fb.innerHTML = `<div class="fb ${misses.length?'no':'ok'}"><b>${it.got}/${it.max} correct</b>${misses.length?'Missed: '+misses.join(' · ')+'. ':''}${it.ex}</div>`;
+      } else if(it.type==='num'){
+        const v = parseNum(document.getElementById(it.name).value); const ok = v!==null && Math.abs(v-it.ans)<=it.tol; it.got=ok?1:0; it.max=1;
+        fb.innerHTML = `<div class="fb ${ok?'ok':'no'}"><b>${ok?'Correct':(v===null?'Not answered':'Not quite')}</b>${it.ex}</div>`;
+      } else {
+        it.max = it.points.length; const t = saTicks[it.name] || [];
+        fb.innerHTML = `<div class="fb info"><b>Model answer</b>${it.model}<div class="points"><span class="eyebrow" style="margin-top:6px">Tick each key point your answer included</span>${it.points.map((p,j)=>`<label><input type="checkbox" id="${it.name}-pt${j}" data-q="${it.name}" data-j="${j}" ${t[j]?'checked':''}><span>${p}</span></label>`).join('')}</div></div>`;
+        it.got = it.points.filter((_,j)=>t[j]).length;
+      }
+    });
+    summary();
+  }
+  el.addEventListener('change', e=>{
+    const cb = e.target; if(!cb.dataset.q) return;
+    const arr = saTicks[cb.dataset.q] = saTicks[cb.dataset.q] || [];
+    arr[+cb.dataset.j] = cb.checked; store.set('exam-sa', saTicks);
+    const it = flat.find(f=>f.name===cb.dataset.q); it.got = it.points.filter((_,j)=>arr[j]).length; summary();
+  });
+  function summary(){
+    const parts = {}; let got=0, max=0; const byT = {};
+    flat.forEach(it=>{ parts[it.part]=parts[it.part]||[0,0]; parts[it.part][0]+=it.got; parts[it.part][1]+=it.max; got+=it.got; max+=it.max;
+      byT[it.t]=byT[it.t]||[0,0]; byT[it.t][0]+=it.got; byT[it.t][1]+=it.max; });
+    const pct = got/max, letter = pct>=.9?'A':pct>=.8?'B':pct>=.7?'C':pct>=.6?'D':'F';
+    const weak = Object.keys(TOPICS).filter(t=>byT[t] && byT[t][0]/byT[t][1]<.8).sort((a,b)=>byT[a][0]/byT[a][1]-byT[b][0]/byT[b][1]);
+    $('#examResult').innerHTML = `<h2>Exam results</h2>
+      <div class="score"><div class="s"><div class="v" style="color:${pctColor(pct)}">${Math.round(pct*100)} %</div><div class="l">${got} of ${max} points · about a ${letter}</div></div>
+      ${Object.entries(parts).map(([p,v])=>`<div class="s"><div class="v" style="font-size:26px">${v[0]}/${v[1]}</div><div class="l">Part ${p}</div></div>`).join('')}</div>
+      <p class="muted">Short answers and the essay count only after you tick their key points above.</p>
+      ${topicBars(byT, true)}
+      ${weak.length?`<div class="fb info"><b>Reread before the midterm</b>${weak.map(t=>`<a href="#${TOPICS[t].sec}" data-jump="${TOPICS[t].sec}">${TOPICS[t].name}</a>`).join(' · ')}</div>`:`<div class="fb ok"><b>You're ready</b>Do the 2-hour review the night before and get some sleep.</div>`}`;
+    bindJumps($('#examResult'));
+    store.set('exam-graded', true);
+  }
+  $('#examSubmit').addEventListener('click', ()=>{ grade(); stopTimer(); jumpTo($('#examResult')); });
+  $('#examReset').addEventListener('click', ()=>{
+    store.set('exam-answers', {}); store.set('exam-sa', {}); store.set('exam-graded', false);
+    Object.keys(saTicks).forEach(k=>delete saTicks[k]);
+    el.querySelectorAll('input[type=radio]').forEach(i=>i.checked=false);
+    el.querySelectorAll('textarea, input[type=text]').forEach(i=>i.value='');
+    el.querySelectorAll('select').forEach(s=>s.value='');
+    el.querySelectorAll('.opt, .mrow, .srow').forEach(o=>o.classList.remove('right','wrong'));
+    el.querySelectorAll('.fbx').forEach(f=>f.innerHTML=''); $('#examResult').innerHTML=''; window.scrollTo(0,0);
+  });
+  if(store.get('exam-graded', false)) grade();
+
+  let t0=null, iv=null;
+  function stopTimer(){ if(iv){ clearInterval(iv); iv=null; $('#timerBtn').textContent='Start timer'; } }
+  $('#timerBtn').addEventListener('click', ()=>{
+    if(iv){ stopTimer(); return; }
+    t0 = Date.now(); $('#timerBtn').textContent='Stop timer';
+    iv = setInterval(()=>{ const s=Math.floor((Date.now()-t0)/1000); $('#timerOut').textContent = `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')} elapsed · aim for under 75:00`; }, 1000);
+  });
+})();
+
+/* ---------- flashcards ---------- */
+const CARDS = [
+  ["sig","Which zeros are significant?","Zeros between nonzero digits and trailing zeros after a decimal point. Leading zeros never count."],
+  ["sig","Sig figs for × and ÷","Round to the fewest significant figures in the data."],
+  ["sig","Sig figs for + and −","Round to the fewest decimal places in the data."],
+  ["sig","Reading a scale","Record the certain digits plus one estimated digit."],
+  ["sig","0.100800 L has how many sig figs?","6"],
+  ["sig","3953 × 10⁻⁶ in proper scientific notation","3.953 × 10⁻³"],
+  ["conv","Metric prefixes","nano 10⁻⁹ · micro 10⁻⁶ · milli 10⁻³ · centi 10⁻² · kilo 10³ · Mega 10⁶"],
+  ["conv","How to set up a conversion factor","Wanted unit on top, unit to cancel on the bottom."],
+  ["conv","kg → μg","Go through grams: kg → g → μg (× 10³ × 10⁶)."],
+  ["conv","55 g = ? mg","55,000 mg"],
+  ["conv","Seconds in a solar year (365.24 d)","3.1557 × 10⁷ s"],
+  ["dens","Density formula","D = m ÷ V (g/mL or g/cm³)"],
+  ["dens","1 mL = ? cm³","1 cm³"],
+  ["dens","Slope of a mass vs. volume graph","Density"],
+  ["dens","Density of water","1.0 g/mL"],
+  ["dens","The 5% rule","An intercept is negligible if it's under 5% of the largest measured value."],
+  ["dens","Why does steel wool gain mass when heated?","Iron combines with oxygen from the air. Mass is conserved overall."],
+  ["dens","Is a 980 g, 54 cm³ cube pure gold (19.3 g/cm³)?","No: 18 g/cm³."],
+  ["dens","Volume of 112.0 g of mercury (13.6 g/mL)","8.24 mL"],
+  ["ktemp","Temperature measures…","How fast the particles are moving (thermal energy)."],
+  ["ktemp","°C → K","K = °C + 273"],
+  ["ktemp","Absolute zero","0 K = −273 °C"],
+  ["ktemp","How was the Celsius scale set?","Water freezes at 0 °C and boils at 100 °C (at standard pressure)."],
+  ["ktemp","Thermometer in warm liquid","Energy in → particles speed up and spread apart → alcohol expands and rises."],
+  ["ktemp","Solid, liquid, gas particles","Solid: vibrate in place · Liquid: touching, sliding · Gas: fast and far apart"],
+  ["press","Gas pressure is caused by…","Particles colliding with the container walls."],
+  ["press","1 atm = ?","760 mmHg = 14.7 psi = 101.3 kPa"],
+  ["press","STP","273 K (0 °C) and 760 mmHg (1 atm)"],
+  ["press","Barometer vs. manometer","Barometer: air pressure · Manometer: a gas in a container"],
+  ["press","Manometer: mercury higher on the open side","Gas pressure = room pressure + h"],
+  ["press","Manometer: mercury higher on the flask side","Gas pressure = room pressure − h"],
+  ["press","Why mercury in barometers?","About 13.6× denser than water: 760 mm instead of about 10 m."],
+  ["laws","P vs. V (n, T constant)","P ∝ 1/V (inverse). Boyle's law."],
+  ["laws","P vs. T (n, V constant)","P ∝ T in Kelvin (direct)."],
+  ["laws","V vs. T (P, n constant)","V ∝ T in Kelvin (direct)."],
+  ["laws","P vs. n (V, T constant)","P ∝ n (direct)."],
+  ["factor","Factor method steps","Kelvin first → decide up or down → ratio > 1 or < 1 → multiply → check."],
+  ["factor","250 cm³ at 1 atm → 150 cm³","1.67 atm (1,267 mmHg)"],
+  ["factor","Cooling 100 °C → 50 °C changes V by…","× 323/373 = 0.866 (not ½!)"],
+  ["boyle","Boyle's lab constant k","PV ≈ 1102 kPa·mL"],
+  ["boyle","What did you add to each syringe volume?","0.8 mL for the air inside the sensor."],
+  ["boyle","Shape of P vs. V and P vs. 1/V","P vs. V curves down (inverse); P vs. 1/V is a straight line through the origin."],
+  ["energy","Eth","Thermal energy: particle motion. Changes with temperature."],
+  ["energy","Eph","Phase energy: particle arrangement. Changes during phase changes."],
+  ["energy","Ech","Chemical energy: bonds within molecules. Changes when new substances form."],
+  ["energy","Three ways energy transfers","Heating (Q), working (W), radiating (R)"],
+  ["energy","Which phase changes release energy?","Freezing and condensing."],
+  ["energy","Eph bars for solid / liquid / gas","1 / 2 / 4"],
+  ["energy","Q on a bar graph","Final total − initial total (+ in, − out)"],
+  ["curves","Sloped section","One phase, temperature changing, Eth changing: Q = mcΔT"],
+  ["curves","Flat section","Two phases, phase change, Eph changing: Q = mH"],
+  ["curves","Why is the boiling plateau longer?","Hv (2260 J/g) ≈ 7 × Hf (334 J/g)"],
+  ["heat","Hf of water","334 J/g (melting/freezing)"],
+  ["heat","Hv of water","2260 J/g (boiling/condensing)"],
+  ["heat","c of ice","2.10 J/g·°C"],
+  ["heat","c of liquid water","4.184 J/g·°C (≈ 4.18)"],
+  ["heat","Specific heat means…","Joules to raise 1 g by 1 °C."],
+  ["heat","150 g ice −10 °C → liquid 0 °C","53,250 J"],
+  ["heat","200 g water 40 °C → half boiled at 100 °C","276,208 J"],
+  ["icy","Icy-Hot: flat near 0 °C","Ice melting; energy into Eph; solid + liquid"],
+  ["icy","Icy-Hot: steady rise","Liquid warming; energy into Eth"],
+  ["icy","Icy-Hot: flat near 100 °C","Boiling; energy into Eph; liquid + gas"],
+  ["icy","Why not exactly 100 °C?","Air pressure below 760 mmHg, or probe calibration."]
+];
+(function(){
+  let unit = 0, deck = [], i = 0, done = 0; const fc = $('#fc');
+  const pool = () => CARDS.map((c,k)=>k).filter(k=>!unit || TOPICS[CARDS[k][0]].u===unit);
+  $('#fcUnits').innerHTML = ['All','Unit 1','Unit 2','Unit 3'].map((l,k)=>`<button class="btn sm ${k?'ghost':''}" data-u="${k}">${l}</button>`).join('');
+  $('#fcUnits').addEventListener('click', e=>{ const b=e.target.closest('[data-u]'); if(!b) return; unit=+b.dataset.u; $('#fcUnits').querySelectorAll('button').forEach(x=>x.classList.toggle('ghost', x!==b)); shuffle(); });
+  function shuffle(){ deck = pool(); for(let k=deck.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [deck[k],deck[j]]=[deck[j],deck[k]]; } i=0; done=0; draw(); }
+  function draw(){
+    fc.classList.remove('flip'); const size = pool().length;
+    if(i>=deck.length){ $('#fcTag').textContent='Round complete'; $('#fcFront').textContent='You got every card. Shuffle to go again.'; $('#fcBack').textContent=''; $('#fcCount').textContent=`${done} / ${size} learned`; return; }
+    const c = CARDS[deck[i]]; const tp = TOPICS[c[0]];
+    $('#fcTag').textContent = (tp.u?'Unit '+tp.u+' · ':'')+tp.name; $('#fcFront').innerHTML = c[1]; $('#fcBack').innerHTML = c[2];
+    $('#fcCount').textContent = `${done} / ${size} learned · ${deck.length - i} left`;
+  }
+  fc.addEventListener('click', ()=> fc.classList.toggle('flip'));
+  $('#fcGot').addEventListener('click', ()=>{ if(i<deck.length){ done++; i++; draw(); } });
+  $('#fcAgain').addEventListener('click', ()=>{ if(i<deck.length){ deck.push(deck[i]); i++; draw(); } });
+  $('#fcShuffle').addEventListener('click', shuffle);
+  shuffle();
+})();
+})();
+</script>
+</html>
